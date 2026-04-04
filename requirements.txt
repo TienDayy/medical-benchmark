@@ -1,0 +1,15 @@
+torch==2.6.0
+transformers==5.5.0
+accelerate==1.13.0
+peft==0.18.1
+evaluate==0.4.6
+bert-score==0.3.13
+rouge-score==0.1.2
+nltk==3.9.4
+tqdm==4.67.3
+faiss-cpu==1.13.2
+pillow==12.1.1
+numpy==2.4.3
+qwen-vl-utils==0.0.14
+safetensors==0.7.0
+huggingface-hub==1.9.0

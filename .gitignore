@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
+.env
+*.log
+
+# Model weights & outputs
+*.pt
+*.bin
+*.safetensors
+faiss_index/
+lora_adapter/

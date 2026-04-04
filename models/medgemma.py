@@ -1,5 +1,5 @@
 import torch
-from transformers import pipeline, AutoProcessor, AutoModelForImageTextToText
+from transformers import pipeline, AutoProcessor
 from PIL import Image
 
 from models.base_model import BaseModelInference
@@ -11,12 +11,13 @@ logger = setup_logger(__name__)
 class MedGemmaInference(BaseModelInference):
     """
     Model wrapper for google/medgemma-4b-it (or compatible variants).
-    Uses pipeline API for batch inference, direct model API for single.
+    Supports both base model and LoRA adapter loading via pipeline API.
     """
 
     def __init__(
         self,
         model_path: str = "google/medgemma-4b-it",
+        adapter_path: str = None,
         device: str = "cuda",
         torch_dtype: torch.dtype = torch.bfloat16,
         max_new_tokens: int = 512,
@@ -27,14 +28,33 @@ class MedGemmaInference(BaseModelInference):
         self.max_new_tokens = max_new_tokens
         self.batch_size = batch_size
 
-        logger.info(f"Loading MedGemma model from {model_path} ...")
-        self.pipe = pipeline(
-            "image-text-to-text",
-            model=model_path,
-            torch_dtype=torch_dtype,
-            device=device,
-            batch_size=batch_size,
-        )
+        if adapter_path:
+            # Load fine-tuned model: pipeline loads base + adapter from adapter_path
+            logger.info(f"Loading MedGemma with LoRA adapter from {adapter_path} ...")
+            processor = AutoProcessor.from_pretrained(model_path)
+            # Left padding for inference (as per MedGemma notebook)
+            processor.tokenizer.padding_side = "left"
+            self.pipe = pipeline(
+                "image-text-to-text",
+                model=adapter_path,
+                processor=processor,
+                torch_dtype=torch_dtype,
+                device=device,
+                batch_size=batch_size,
+            )
+        else:
+            # Load base model directly
+            logger.info(f"Loading MedGemma base model from {model_path} ...")
+            self.pipe = pipeline(
+                "image-text-to-text",
+                model=model_path,
+                torch_dtype=torch_dtype,
+                device=device,
+                batch_size=batch_size,
+            )
+
+        # Deterministic generation
+        self.pipe.model.generation_config.do_sample = False
         logger.info("MedGemma model loaded successfully.")
 
     def _build_messages(self, image: Image.Image, prompt: str, system_prompt: str = None) -> list[dict]:

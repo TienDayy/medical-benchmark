@@ -33,7 +33,6 @@ class DirectInference(BaseMethod):
             return PromptTemplates.format_direct_inference(
                 organ=data_point.organ,
                 classification=data_point.classification,
-                abnormality_type=data_point.abnormality_type,
             )
         else:
             return PromptTemplates.format_direct_inference_simple(

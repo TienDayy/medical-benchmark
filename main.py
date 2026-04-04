@@ -59,11 +59,12 @@ from utils.logger import setup_logger
 logger = setup_logger("main")
 
 
-def build_model(args):
+def build_model(args, adapter_path: str = None):
     """Instantiate the model wrapper based on model_path."""
     # Currently only MedGemma; add elif branches for future models
     return MedGemmaInference(
         model_path=args.model_path,
+        adapter_path=adapter_path,
         device=args.device,
         max_new_tokens=args.max_new_tokens,
         batch_size=args.batch_size,
@@ -72,20 +73,15 @@ def build_model(args):
 
 def build_method(args):
     """Instantiate the selected baseline method."""
-    model = build_model(args)
-
     if args.method == "direct":
+        model = build_model(args)
         return DirectInference(
             model=model,
             prompt_mode=args.prompt_mode,
         )
     elif args.method == "lora":
-        return FinetuneLoRA(
-            model_path=args.model_path,
-            adapter_path=args.adapter_path,
-            device=args.device,
-            max_new_tokens=args.max_new_tokens,
-        )
+        model = build_model(args, adapter_path=args.adapter_path)
+        return FinetuneLoRA(model=model)
     elif args.method == "rag":
         return RAGInference(
             model_path=args.model_path,

@@ -1,8 +1,5 @@
-import torch
-from transformers import AutoModelForCausalLM, AutoProcessor
-from peft import PeftModel
-
 from baselines.base_method import BaseMethod
+from models.base_model import BaseModelInference
 from data_loader.dataset import DataPoint
 from prompts.prompt_templates import PromptTemplates
 from utils.logger import setup_logger
@@ -14,27 +11,35 @@ class FinetuneLoRA(BaseMethod):
     """
     Baseline 2: LoRA Fine-tuned Inference.
 
-    Loads a base VLM with a LoRA adapter trained on the ENT training set,
-    then generates descriptions using the same direct inference approach.
+    Uses the same model wrapper as DirectInference, but loaded with
+    a LoRA adapter trained on the ENT dataset.
     """
 
-    def __init__(
-        self,
-        model_path: str,
-        adapter_path: str,
-        device: str = "cuda",
-        torch_dtype: torch.dtype = torch.float16,
-        max_new_tokens: int = 512,
-    ):
-        self.model_path = model_path
-        self.adapter_path = adapter_path
-        self.device = device
-        self.torch_dtype = torch_dtype
-        self.max_new_tokens = max_new_tokens
+    SYSTEM_PROMPT = (
+        "You are an expert ENT (Ear, Nose, and Throat) physician. "
+        "Provide detailed clinical descriptions of endoscopic images."
+    )
 
-        # TODO: Load base model, apply LoRA adapter, load processor
-        pass
+    def __init__(self, model: BaseModelInference):
+        """
+        Args:
+            model: A model wrapper loaded with LoRA adapter
+                   (e.g. MedGemmaInference(adapter_path=...)).
+        """
+        self.model = model
+
+    def _build_prompt(self, data_point: DataPoint) -> str:
+        return PromptTemplates.format_finetune_lora(
+            organ=data_point.organ,
+            classification=data_point.classification,
+        )
 
     def inference(self, data_point: DataPoint) -> str:
-        # TODO: Build prompt, process image, generate description with LoRA model
-        pass
+        image = data_point.load_image()
+        prompt = self._build_prompt(data_point)
+        return self.model(image, prompt, system_prompt=self.SYSTEM_PROMPT)
+
+    def batch_inference(self, data_points: list[DataPoint]) -> list[str]:
+        images = [dp.load_image() for dp in data_points]
+        prompts = [self._build_prompt(dp) for dp in data_points]
+        return self.model.batch_call(images, prompts, system_prompt=self.SYSTEM_PROMPT)

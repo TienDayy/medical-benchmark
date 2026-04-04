@@ -6,7 +6,7 @@ class PromptTemplates:
     # ------------------------------------------------------------------ #
     DIRECT_INFERENCE = (
         "This is an endoscopic image of the {organ} region "
-        "(classification: {classification}, type: {abnormality_type}). "
+        "(classification: {classification}). "
         "Describe the clinical findings concisely in plain text. "
         "List each finding on a separate line. "
         "Do NOT use bullet points, headers, bold text, or markdown formatting. "
@@ -28,13 +28,11 @@ class PromptTemplates:
     )
 
     # ------------------------------------------------------------------ #
-    #  Baseline 2 - Finetune LoRA (same prompt, model is fine-tuned)
+    #  Baseline 2 - Finetune LoRA
+    #  Uses the same prompt as Direct Inference so that any performance
+    #  difference is purely from fine-tuning, not prompt variation.
     # ------------------------------------------------------------------ #
-    FINETUNE_LORA = (
-        "Describe this ENT medical image in detail. "
-        "The image is from the {organ} region. "
-        "Provide a clinical description of the findings."
-    )
+    FINETUNE_LORA = DIRECT_INFERENCE
 
     # ------------------------------------------------------------------ #
     #  Baseline 3 - RAG Retrieval
@@ -61,11 +59,10 @@ class PromptTemplates:
     )
 
     @classmethod
-    def format_direct_inference(cls, organ: str, classification: str, abnormality_type: str) -> str:
+    def format_direct_inference(cls, organ: str, classification: str) -> str:
         return cls.DIRECT_INFERENCE.format(
             organ=organ,
             classification=classification,
-            abnormality_type=abnormality_type,
         )
 
     @classmethod
@@ -73,8 +70,11 @@ class PromptTemplates:
         return cls.DIRECT_INFERENCE_SIMPLE.format(organ=organ)
 
     @classmethod
-    def format_finetune_lora(cls, organ: str) -> str:
-        return cls.FINETUNE_LORA.format(organ=organ)
+    def format_finetune_lora(cls, organ: str, classification: str) -> str:
+        return cls.FINETUNE_LORA.format(
+            organ=organ,
+            classification=classification,
+        )
 
     @classmethod
     def format_rag_retrieval(cls, organ: str, retrieved_descriptions: str) -> str:

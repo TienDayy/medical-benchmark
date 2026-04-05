@@ -148,6 +148,18 @@ def main():
     parser.add_argument("--top_k", type=int, default=3,
                         help="Number of similar images to retrieve")
 
+    # KG-augmented training
+    parser.add_argument("--use_kg", action="store_true",
+                        help="Train with KG Pattern A prompt (organ-level triples)")
+    parser.add_argument("--use_kg_b", action="store_true",
+                        help="Train with KG Pattern B prompt (draft + entity triples)")
+    parser.add_argument("--kg_path", type=str, default=None,
+                        help="Path to KG JSON file (required if --use_kg or --use_kg_b)")
+    parser.add_argument("--kg_top_k", type=int, default=10,
+                        help="Number of KG triples to include in prompt")
+    parser.add_argument("--drafts_path", type=str, default=None,
+                        help="Path to pre-generated drafts JSON (required if --use_kg_b)")
+
     # LoRA config
     parser.add_argument("--lora_r", type=int, default=16)
     parser.add_argument("--lora_alpha", type=int, default=16)
@@ -173,6 +185,10 @@ def main():
 
     if args.use_rag and not args.index_path:
         parser.error("--index_path is required when --use_rag is set")
+    if args.use_kg and not args.kg_path:
+        parser.error("--kg_path is required when --use_kg is set")
+    if args.use_kg_b and (not args.kg_path or not args.drafts_path):
+        parser.error("--kg_path and --drafts_path are required when --use_kg_b is set")
 
     # Load dataset
     logger.info("Loading ENT dataset...")
@@ -203,6 +219,41 @@ def main():
             top_k=args.top_k,
         )
 
+    # Build KG contexts if enabled
+    kg_contexts = None
+    if args.use_kg:
+        logger.info("KG Pattern A augmented training enabled.")
+        from baselines.knowledge_graph.kg_retriever import KGRetriever
+        kg_retriever = KGRetriever(args.kg_path)
+        kg_contexts = {}
+        for dp in all_train_data:
+            triples = kg_retriever.retrieve_by_organ(dp.organ, top_k=args.kg_top_k)
+            kg_contexts[dp.image_path] = KGRetriever.format_triples_for_prompt(triples)
+        logger.info(f"Built KG contexts for {len(kg_contexts)} samples.")
+
+    # Build KG Pattern B contexts (draft + entity-based triples)
+    kg_b_contexts = None
+    if args.use_kg_b:
+        logger.info("KG Pattern B augmented training enabled.")
+        from baselines.knowledge_graph.kg_retriever import KGRetriever
+        kg_retriever = KGRetriever(args.kg_path)
+
+        # Load pre-generated drafts
+        with open(args.drafts_path, "r") as f:
+            drafts = json.load(f)
+        logger.info(f"Loaded {len(drafts)} pre-generated drafts.")
+
+        kg_b_contexts = {}
+        for dp in all_train_data:
+            draft = drafts.get(dp.image_path, "")
+            if not draft:
+                continue
+            entities = kg_retriever.extract_entities_from_text(draft)
+            triples = kg_retriever.retrieve_by_entities(entities, organ=dp.organ, top_k=args.kg_top_k)
+            kg_context = KGRetriever.format_triples_for_prompt(triples)
+            kg_b_contexts[dp.image_path] = {"draft": draft, "kg_context": kg_context}
+        logger.info(f"Built KG Pattern B contexts for {len(kg_b_contexts)} samples.")
+
     # Create trainer
     trainer = MedGemmaTrainer(
         model_path=args.model_path,
@@ -228,6 +279,8 @@ def main():
         val_data=val_data,
         output_dir=args.output_dir,
         rag_contexts=rag_contexts,
+        kg_contexts=kg_contexts,
+        kg_b_contexts=kg_b_contexts,
     )
 
 

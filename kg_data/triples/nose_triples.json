@@ -1,0 +1,4457 @@
+[
+  {
+    "head": "nostrils",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "narrowed",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part0"
+  },
+  {
+    "head": "anterior nasal cavities",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "narrowed",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part0"
+  },
+  {
+    "head": "narrowed",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "severely",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part0"
+  },
+  {
+    "head": "narrowed",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal blockage",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part0"
+  },
+  {
+    "head": "septal deviation",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "anterior and superior",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part0"
+  },
+  {
+    "head": "septal deviation",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal blockage",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part0"
+  },
+  {
+    "head": "nasal valve",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "collapsed",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part0"
+  },
+  {
+    "head": "collapsed",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "severely",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part0"
+  },
+  {
+    "head": "nasal papilloma",
+    "head_type": "disease",
+    "relation": "SITE_OF",
+    "tail": "right nasal ala",
+    "tail_type": "anatomy",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part0"
+  },
+  {
+    "head": "septal cartilage",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "dislocation",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "dislocation",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "left anterior",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "dislocation",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "airway",
+    "tail_type": "region",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "congested",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "anterior tip",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "congested",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "right inferior turbinate",
+    "tail_type": "region",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "nasal fracture",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "depressed",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "depressed",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "left nasal bone",
+    "tail_type": "region",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "nasal stenosis",
+    "head_type": "disease",
+    "relation": "HAS_FINDING",
+    "tail": "anterior",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "nasal stenosis",
+    "head_type": "disease",
+    "relation": "SITE_OF",
+    "tail": "inner skin of nasal ala",
+    "tail_type": "anatomy",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "septorhinoplasty",
+    "head_type": "disease",
+    "relation": "HAS_FINDING",
+    "tail": "anterior",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "septorhinoplasty",
+    "head_type": "disease",
+    "relation": "SITE_OF",
+    "tail": "right anterior nasal stenosis",
+    "tail_type": "anatomy",
+    "source_book": "nose",
+    "source_section": "The nostrils and the anterior nasal cavities_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "mild superior right septal deviation",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "mild left superior septal deviation",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "left bony-cartilaginous sharp spur",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "mucosal groove",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "mucosal swelling",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "vomer",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "mucosal swelling",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "small sessile right septal polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "small pustule",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "uvula",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "bifid uvula",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "palate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "submucous cleft",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "vomer",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "short vomer",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "right inferior turbinate",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 2.5"
+  },
+  {
+    "head": "olfactory mucosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "edematous",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 3 The olfactory slits"
+  },
+  {
+    "head": "olfactory slit",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "blocked",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 3 The olfactory slits"
+  },
+  {
+    "head": "olfactory slit",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "anosmia",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 3 The olfactory slits"
+  },
+  {
+    "head": "olfactory slit",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "hyposmia",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 3 The olfactory slits"
+  },
+  {
+    "head": "olfactory slit",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "left",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 3 The olfactory slits"
+  },
+  {
+    "head": "olfactory slit",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "right",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 3 The olfactory slits"
+  },
+  {
+    "head": "olfactory slit",
+    "head_type": "Anatomy",
+    "relation": "MODIFIED_BY",
+    "tail": "severely",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 3 The olfactory slits"
+  },
+  {
+    "head": "olfactory slit",
+    "head_type": "Anatomy",
+    "relation": "MODIFIED_BY",
+    "tail": "moderately severe",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 3 The olfactory slits"
+  },
+  {
+    "head": "inferior meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "smooth",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "inferior meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "vertical mucosal ridge",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "inferior meatus",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "lateral",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "inferior meatus",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "inferior",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "nasolacrimal duct",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "missing",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "nasolacrimal duct",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "incompetent",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "nasolacrimal duct",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "epistaxis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid degeneration",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "posterior",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "PART_OF",
+    "tail": "nasal floor",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part0"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "PART_OF",
+    "tail": "nasolacrimal duct",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part1"
+  },
+  {
+    "head": "nasolacrimal duct",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "large opening",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part1"
+  },
+  {
+    "head": "nasolacrimal duct",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "air bubble",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part1"
+  },
+  {
+    "head": "nasolacrimal duct",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "left",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part1"
+  },
+  {
+    "head": "nasolacrimal duct",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "right",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part1"
+  },
+  {
+    "head": "inverted papilloma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "medial maxillectomy",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "The floor of the nose and the inferior meati_part1"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "thickened",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "irregular",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "granular",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "furrowed",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal polyp",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "hypertrophy",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "hypertrophy",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "compensatory",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "hypertrophy",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "ipsilateral septal concavity",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 5 The inferior turbinates"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "left inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "granular-appearing",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "furrowed",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pale mulberry degeneration",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested mulberry degeneration",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid mulberry degeneration",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid degeneration",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "thick",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "left inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "non-significant superficial grooves",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "left inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "split",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "left inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congenital 'cookie-bite' deformity",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congenital hole",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "large ostium",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "cellular",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "right maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "accessory ostium",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "left maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "accessory ostium",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 5.4"
+  },
+  {
+    "head": "agger nasi",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pneumatized",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part0"
+  },
+  {
+    "head": "pneumatized",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "aggressive",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part0"
+  },
+  {
+    "head": "pneumatized",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "anterior ethmoidal cell",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part0"
+  },
+  {
+    "head": "middle meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "obstruction",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part0"
+  },
+  {
+    "head": "obstruction",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sinusitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part0"
+  },
+  {
+    "head": "middle meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "blockage",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part0"
+  },
+  {
+    "head": "blockage",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sinusitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part0"
+  },
+  {
+    "head": "agger nasi",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "severe nasal blockage",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part0"
+  },
+  {
+    "head": "severe nasal blockage",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sinusitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part0"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "prominent",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part1"
+  },
+  {
+    "head": "bulla ethmoidalis",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "large",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part1"
+  },
+  {
+    "head": "bulla ethmoidalis",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "pneumosinus dilatans",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part1"
+  },
+  {
+    "head": "uncinate process",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "prominent",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part1"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "invaded",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part1"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "pneumosinus dilatans",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part1"
+  },
+  {
+    "head": "mucosal thickenings",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "of sinusitis",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 6 The middle meati and the agger nasi_part1"
+  },
+  {
+    "head": "middle turbinates",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "smooth",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "middle turbinates",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "thick",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "middle turbinates",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "cancellous",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "middle turbinates",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "aerated",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "middle turbinates",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "cellular",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "middle turbinates",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "furrows",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "middle turbinates",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pits",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "middle turbinates",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "defects",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "middle turbinates",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sinusitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "concha bullosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "concha bullosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "discoloration",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "cellular",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "split",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "twisted",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "right middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congenital 'cookie-bite' deformity",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "dimple",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "left concha bullosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "inferior ostium",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "left concha bullosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "lateral ostium",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part0"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "dimple",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part1"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "vertical groove",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part1"
+  },
+  {
+    "head": "right middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part1"
+  },
+  {
+    "head": "right middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "MODIFIED_BY",
+    "tail": "violaceous discoloration",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part1"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part1"
+  },
+  {
+    "head": "right middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid tip",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part1"
+  },
+  {
+    "head": "bilateral cleft palate",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "defective vomer",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 7 The middle turbinates_part1"
+  },
+  {
+    "head": "superior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "edematous",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The superior turbinates and meati"
+  },
+  {
+    "head": "superior meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The superior turbinates and meati"
+  },
+  {
+    "head": "sphenoethmoid recess",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "retention cyst",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The superior turbinates and meati"
+  },
+  {
+    "head": "sphenoethmoid recess",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "The superior turbinates and meati"
+  },
+  {
+    "head": "polyp",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "disease",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "The superior turbinates and meati"
+  },
+  {
+    "head": "retention cyst",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "disease",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "The superior turbinates and meati"
+  },
+  {
+    "head": "sphenoid sinus ostium",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "middle turbinate",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 9 The sinus ostia_part0"
+  },
+  {
+    "head": "sphenoid sinus ostium",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "nasal septum",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 9 The sinus ostia_part0"
+  },
+  {
+    "head": "posterior accessory ostium",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "uncinate process",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 9 The sinus ostia_part0"
+  },
+  {
+    "head": "anterior accessory ostium",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "uncinate process",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 9 The sinus ostia_part0"
+  },
+  {
+    "head": "concha bullosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "ostium",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 9 The sinus ostia_part0"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "accessory ostium",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 9 The sinus ostia_part0"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "natural ostium",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 9 The sinus ostia_part0"
+  },
+  {
+    "head": "posterior choanae",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "choanal atresia",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "posterior choanae",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "choanal stenosis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "choanal stenosis",
+    "head_type": "Disease",
+    "relation": "MODIFIED_BY",
+    "tail": "congenital",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "choanal stenosis",
+    "head_type": "Disease",
+    "relation": "MODIFIED_BY",
+    "tail": "postoperative",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "choanal stenosis",
+    "head_type": "Disease",
+    "relation": "MODIFIED_BY",
+    "tail": "post-irradiation",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "posterior choanae",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "large adenoids",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "large adenoids",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "posterior choanae",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "large adenoids",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "snoring",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "large adenoids",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "mouth breathing",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "posterior choanal stenosis",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "mild",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "posterior choanal stenosis",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "left",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "posterior choanal stenosis",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "right",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 10 The posterior choanae"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "thick mucus",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part0"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pus",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part0"
+  },
+  {
+    "head": "thick mucus",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "bloody",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part0"
+  },
+  {
+    "head": "pus",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "nasopharynx",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part0"
+  },
+  {
+    "head": "pus",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "floor of the nose",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part0"
+  },
+  {
+    "head": "maxillary sinusitis",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "maxillary sinus",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part0"
+  },
+  {
+    "head": "maxillary sinusitis",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "pus",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part0"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pus",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part1"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "thick mucus",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part1"
+  },
+  {
+    "head": "pus",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "streak",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part1"
+  },
+  {
+    "head": "thick mucus",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "streak",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part1"
+  },
+  {
+    "head": "pus",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "right inferior meatal nasoantral window",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part1"
+  },
+  {
+    "head": "pus",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "left maxillary sinus",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part1"
+  },
+  {
+    "head": "thick mucus",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "right maxillary sinus",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part1"
+  },
+  {
+    "head": "pus",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sinusitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part1"
+  },
+  {
+    "head": "thick mucus",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sinusitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 11 The mucociliary clearance_part1"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "thinner",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "thinner",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "very",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "thinner",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal polyp",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "nasal mucosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "congested",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "more",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "congested",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "one side",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "nasal cycle",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "vasomotor rhinitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "bulged",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "bulged",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "medially",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "bulged",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "right",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part0"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "atelectasis",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "lateral growths",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "lateral growths",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "bilaterally",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "mucosal bulge",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "mucosal bulge",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "floor of the nose",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "remodeling",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "nipple-like structure",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "nipple-like structure",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "lateral aspect of the right middle turbinate",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "medial growth",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "septal perforation",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "cocaine abuse",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "squamous cell carcinoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "septal perforation",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "mucosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "hypertrophied",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "uncinate process",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "hypertrophied",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "secondary inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "developed",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "concha bullosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "crushed",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "thicker mucosa",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "right inferior turbinate",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "nasal cycle",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "thicker mucosa",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "thicker mucosa",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part1"
+  },
+  {
+    "head": "mucous membrane",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "involved",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part2"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "involved",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part2"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "involved",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part2"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "involved",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part2"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "posterior part of the nasal cavity",
+    "tail_type": "region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 12 Peculiarities of the nasal cavities_part2"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "irregularities",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "deviations",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "spurs",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "shelves",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "grooves",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "nasal mucosa",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "atrophy",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "nasal mucosa",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "scarred",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "nasal mucosa",
+    "head_type": "anatomy",
+    "relation": "MODIFIED_BY",
+    "tail": "thickened",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "nasal blockage",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "atrophic rhinitis",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septal perforations",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "trauma",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septal perforations",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "surgery",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septal perforations",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "septal abscesses",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septal perforations",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sarcoidosis",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "perforations",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "crusting",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "recurrent nose bleeds",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "whistling sound",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "anterior part of the septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "prominent blood vessels",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part0"
+  },
+  {
+    "head": "nasal septum",
+    "head_type": "Anatomy",
+    "relation": "SITE_OF",
+    "tail": "osler-weber-rendu syndrome",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part1"
+  },
+  {
+    "head": "nasal septum",
+    "head_type": "Anatomy",
+    "relation": "SITE_OF",
+    "tail": "wegener's granulomatosis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part1"
+  },
+  {
+    "head": "nasal septum",
+    "head_type": "Anatomy",
+    "relation": "SITE_OF",
+    "tail": "pemphigoid disease",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part1"
+  },
+  {
+    "head": "nasal septum",
+    "head_type": "Anatomy",
+    "relation": "SITE_OF",
+    "tail": "cystic fibrosis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part1"
+  },
+  {
+    "head": "nasal septum",
+    "head_type": "Anatomy",
+    "relation": "SITE_OF",
+    "tail": "scleroderma",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 13 The abnormal septum_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "deviation",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "perforation",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part0"
+  },
+  {
+    "head": "left septal mucosa",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "edema",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part0"
+  },
+  {
+    "head": "edema",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "acute",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part0"
+  },
+  {
+    "head": "septal perforation",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sarcoidosis",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part0"
+  },
+  {
+    "head": "septal hematoma",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "right side",
+    "tail_type": "region",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part0"
+  },
+  {
+    "head": "right posterior septal retention cyst",
+    "head_type": "finding",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid mucosa",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part0"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "fibrinous exudate",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "fibrinous exudate",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "severe",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "fibrinous exudate",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "right",
+    "tail_type": "region",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "spider angioma",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "spider angioma",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "right",
+    "tail_type": "region",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "focal pallor",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "soft swelling",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "soft swelling",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "both sides",
+    "tail_type": "region",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "skin graft",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "skin graft",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "right",
+    "tail_type": "region",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "skin graft",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "osier-weber-rendu disease",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Figure 13.6_part1"
+  },
+  {
+    "head": "anterior part of the nasal septum",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "dilated vessels",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "dilated vessels",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "multiple",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "anterior part of the nasal septum",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "anterior epistaxis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "septal mucosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "ulcerations",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "ulcerations",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "chronic crusty",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "hypertension",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "severe nose bleeds",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "nasal endoscopy",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "bleeding site",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "bleeding site",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "not identified",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "right anterior part of the septum",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "ulcer",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "right anterior part of the septum",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "secondary epistaxis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "left anterior part of a deviated septum",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "dilated vessels",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "dilated vessels",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "epistaxis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "right side of the septum",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "large blood vessel",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "large blood vessel",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "recurrent epistaxis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "left nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "severe adhesions and stenosis",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "severe adhesions and stenosis",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "epistaxis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "large vein",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "large vein",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "epistaxis following sneezing",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 14 Epistaxis"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "edematous",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part0"
+  },
+  {
+    "head": "right middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "edematous",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part0"
+  },
+  {
+    "head": "left middle meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "purulence",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part0"
+  },
+  {
+    "head": "left middle meatus",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "posterior aspect",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part0"
+  },
+  {
+    "head": "right superior meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "purulence",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part0"
+  },
+  {
+    "head": "left anterior ethmoid cell ostium",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "purulence",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part0"
+  },
+  {
+    "head": "left posterior accessory maxillary sinus ostium",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pus",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part0"
+  },
+  {
+    "head": "sinusitis",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "edematous",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part0"
+  },
+  {
+    "head": "sinusitis",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "purulence",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part0"
+  },
+  {
+    "head": "right inferior meatal nasoantral window",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "purulence",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "right maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pyocele",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "middle meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "left frontal recess",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "concha bullosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "acute sinusitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "hemorrhagic mucosa",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "right maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "fungus ball",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "left nasal polyp",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "recurrent acute left nasal polyps",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "adhesions",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "right middle meatal antrostomy",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "stenosis",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "right ethmoid cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "purulence",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "right middle meatal antrostomy",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "crust",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "left frontoethmoid mucocele",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "soft swelling",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part1"
+  },
+  {
+    "head": "sphenoidotomy",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "closed",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part2"
+  },
+  {
+    "head": "thin membrane",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "easily punctured",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part2"
+  },
+  {
+    "head": "pus",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "lots of",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part2"
+  },
+  {
+    "head": "headache",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "severe",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part2"
+  },
+  {
+    "head": "abscess cavity",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "right posterior ethmoid cavity",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part2"
+  },
+  {
+    "head": "chronic cicatricial ethmoiditis",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "multiple abscess cavities",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part2"
+  },
+  {
+    "head": "purulence",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "coming out",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part2"
+  },
+  {
+    "head": "abscess cavities",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "small",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part2"
+  },
+  {
+    "head": "cicatricial chronic ethmoid sinusitis",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "methicillin-resistant S. aureus",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 15 Rhinosinusitis_part2"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "HAS_FINDING",
+    "tail": "edematous",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "HAS_FINDING",
+    "tail": "pale",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "MODIFIED_BY",
+    "tail": "bilateral",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal blockage",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "obstructive sleep apnea",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "sinonasal mucosa",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "sinonasal mucosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "inflammatory response",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "ethmoid sinuses",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "septum",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "turbinates",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "sphenoethmoid recess",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "inferior meatus",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 16 Polyps"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "HAS_FINDING",
+    "tail": "edema",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.5"
+  },
+  {
+    "head": "edema",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "slightly",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "Figure 16.5"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "HAS_FINDING",
+    "tail": "congested",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.5"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "HAS_FINDING",
+    "tail": "retention cyst",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.5"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "LOCATED_IN",
+    "tail": "posterior aspect of the right middle meatus",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "Figure 16.5"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "middle turbinate",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "Figure 16.5"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "LOCATED_IN",
+    "tail": "right superior meatus",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "Figure 16.5"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "PART_OF",
+    "tail": "septum",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "Figure 16.5"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "right superior meatus",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "sessile polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "left septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "sessile polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "right middle meatus",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "left middle meatus",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "large polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "left frontal recess",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "small polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "uncinate process",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "edema",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "left middle meatus",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "fleshy polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "large sessile polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "polyp",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal polyp",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "edema",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal polyp",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Figure 16.10"
+  },
+  {
+    "head": "bulla ethmoidalis",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "uncinate process",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pedunculated polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "superior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "sessile polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "sphenoid ostium",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "sphenoid sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyps",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "agger nasi",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "sessile polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "sessile polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "vomer",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "sessile polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested polyps",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "frontal recess",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "recurrent polyps",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "ethmoid cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyps",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "recurrent polyps",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "middle meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "sessile polyps",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "middle meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "secondary septal turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyps",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "middle meatal anrostomy",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid tissue",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "ethmoid cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "unusual looking polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "PART_OF",
+    "tail": "stump",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "polyp",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "pseudocystic degeneration",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part0"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "nasal polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part1"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "pale",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part1"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "anterior nares",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part1"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal polyp",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part1"
+  },
+  {
+    "head": "nose",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "opacities",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part1"
+  },
+  {
+    "head": "opacities",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "bilaterally",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part1"
+  },
+  {
+    "head": "olfactory areas",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "anosmia",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part1"
+  },
+  {
+    "head": "anosmia",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal polyp",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "Anatomy",
+    "relation": "PART_OF",
+    "tail": "right middle turbinate",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "Figure 16.22_part1"
+  },
+  {
+    "head": "nasal septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "ulceration",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "nasal septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "thickening",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "ulceration",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "submucosal",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "ulceration",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sarcoidosis",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "nasal septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "perforation",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "perforation",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "sarcoidosis",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "left middle turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "anterior naris",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "stenosis",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "stenosis",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "developing",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "right nasal cavity",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "stenosis",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "left nasal cavity",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "stenosis",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "right side of septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "ulceration",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "ulceration",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "wegener's granulomatosis",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "left inferior turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "hemorrhagic ulcerations",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "hemorrhagic ulcerations",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "wegener's granulomatosis",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "ulceration",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "ulceration",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "recent onset",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "right inferior turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "swollen",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "mucosa",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "disease",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part0"
+  },
+  {
+    "head": "atrophic mucosa",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "ulcers",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part1"
+  },
+  {
+    "head": "left inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "missing",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part1"
+  },
+  {
+    "head": "septal perforation",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "large",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part1"
+  },
+  {
+    "head": "inferior turbinates",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "granular mass",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part1"
+  },
+  {
+    "head": "rhinoscleroma",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "granular mass",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part1"
+  },
+  {
+    "head": "atrophic rhinitis",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "symptoms and signs",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part1"
+  },
+  {
+    "head": "Klebsiella ozaenae",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "atrophic rhinitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "Systemic diseases_part1"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "foreign body",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "foreign body",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "metallic",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "foreign body",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "left nasal cavity",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "rhinolith",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "rhinolith",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "right nasal cavity",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "bony mass",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "bony mass",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "anterior roof of the left nasal cavity",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "nasal stenosis",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "nasal stenosis",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "adenocarcinoma",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "nasopharynx",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "unilateral sinusitis",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "unilateral sinusitis",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "wegener's granulomatosis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "nasopharynx",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "dislocated middle turbinate",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "dislocated middle turbinate",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "nasopharynx",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "right frontal recess",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "scarring",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "scarring",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "right frontal sinusitis",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "right frontal sinusitis",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "right frontal recess",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "right chronic sinusitis",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "right middle turbinate",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part0"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "blocked",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "blocked",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "totally",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "blocked",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "right",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "nasopharyngeal adenocarcinoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "blockage",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "blockage",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "scar formation",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "choana",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "stenotic",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "stenotic",
+    "head_type": "Finding",
+    "relation": "MODIFIED_BY",
+    "tail": "slightly",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "choana",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "right",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "sphenoethmoid recess",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "bony mass",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "bony mass",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasopharynx",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "partially resected",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "LOCATED_IN",
+    "tail": "left",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "ethmoid cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "dark crust",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "purulence",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "dark crust",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "make-up powder",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "mucosalized orbital fat",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "middle meatal antrostomy",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "mucosalized orbital fat",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 18 Miscellaneous_part1"
+  },
+  {
+    "head": "hamartoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part0"
+  },
+  {
+    "head": "hamartoma",
+    "head_type": "Disease",
+    "relation": "HAS_FINDING",
+    "tail": "unilateral",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part0"
+  },
+  {
+    "head": "hamartoma",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "chronic nasal blockage",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part0"
+  },
+  {
+    "head": "osteoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "sinuses",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part0"
+  },
+  {
+    "head": "inverted papilloma",
+    "head_type": "Disease",
+    "relation": "HAS_FINDING",
+    "tail": "nasal blockage",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part0"
+  },
+  {
+    "head": "inverted papilloma",
+    "head_type": "Disease",
+    "relation": "HAS_FINDING",
+    "tail": "epistaxis",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part0"
+  },
+  {
+    "head": "inverted papilloma",
+    "head_type": "Disease",
+    "relation": "MODIFIED_BY",
+    "tail": "severe",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part0"
+  },
+  {
+    "head": "sinonasal lymphoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "sinuses",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part0"
+  },
+  {
+    "head": "reactive osteoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "right middle turbinate",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part1"
+  },
+  {
+    "head": "nasal blockage",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "reactive osteoma",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part1"
+  },
+  {
+    "head": "capillary hemangioma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "left middle turbinate",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part1"
+  },
+  {
+    "head": "capillary hemangioma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "right side of the nasal septum",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part1"
+  },
+  {
+    "head": "pyogenic granuloma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "right middle turbinate",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part1"
+  },
+  {
+    "head": "pyogenic granuloma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "right side of the nasal septum",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part1"
+  },
+  {
+    "head": "right nasal blockage",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "pyogenic granuloma",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part1"
+  },
+  {
+    "head": "mild recurrent right epistaxis",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "pyogenic granuloma",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part1"
+  },
+  {
+    "head": "right septal mass",
+    "head_type": "Finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "benign mixed tumor",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part1"
+  },
+  {
+    "head": "nasopharyngeal angiofibroma",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "invading",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part2"
+  },
+  {
+    "head": "invading",
+    "head_type": "Finding",
+    "relation": "LOCATED_IN",
+    "tail": "posterior part of the right nasal cavity",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part2"
+  },
+  {
+    "head": "streak of blood",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "originating from the ostium of the left maxillary sinus",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part2"
+  },
+  {
+    "head": "left maxillary mass",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "thin bone rim",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part2"
+  },
+  {
+    "head": "inverted papilloma",
+    "head_type": "Disease",
+    "relation": "HAS_FINDING",
+    "tail": "arising from the right lateral nasal wall",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part2"
+  },
+  {
+    "head": "inverted papilloma",
+    "head_type": "Disease",
+    "relation": "MODIFIED_BY",
+    "tail": "edematous",
+    "tail_type": "Modifier",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part2"
+  },
+  {
+    "head": "inverted papilloma",
+    "head_type": "Disease",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "squamous cell carcinoma",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part2"
+  },
+  {
+    "head": "squamous cell carcinoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "mass filling the upper half of the left nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part2"
+  },
+  {
+    "head": "large septal perforation",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "mass in the roof of the nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part2"
+  },
+  {
+    "head": "nasal polyp",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "friable mass",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "nasal vault",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "squamous cell carcinoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "plasmacytoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "mass",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "left nasal cavity",
+    "tail_type": "Region",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "mass",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "right middle turbinate",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "natural killer cell lymphoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "malignant melanoma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "granular mass",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "inferior turbinate",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "lesion",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "maxillary sinus",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "lesion",
+    "head_type": "Finding",
+    "relation": "HAS_FINDING",
+    "tail": "ethmoid sinuses",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "CHAPTER 19 Tumors_part3"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pus",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "pus",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "acute infection",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "uncinate process",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "congested mucosa",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "left middle meatus",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "purulence",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "right maxillary sinus",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "purulence",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "right maxillary pyocele",
+    "head_type": "disease",
+    "relation": "SITE_OF",
+    "tail": "uncinate process",
+    "tail_type": "anatomy",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "right inferior meatal nasoantral window",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "purulence",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "posterior accessory ostium",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pus",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "left frontal recess",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "soft swelling",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "left frontal recess",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "pus",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "cicatricial chronic ethmoiditis",
+    "head_type": "disease",
+    "relation": "SITE_OF",
+    "tail": "left middle turbinate",
+    "tail_type": "anatomy",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "left frontal recess",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "left frontal recess",
+    "head_type": "anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "recurrent frontal sinusitis",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part0"
+  },
+  {
+    "head": "frontal recess",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "frontal recess",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "ethmoid cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "olfactory area",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "maxillary sinus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "retention cyst",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "swelling",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "inferior turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "swelling",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "inferior meatus",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "bulge",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "hemangioma",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "hiatus semilunaris",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "blood streak",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "maxilla",
+    "head_type": "Anatomy",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "ameloblastoma",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "anterior nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polyp",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "inverted papilloma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "nasal cavity",
+    "tail_type": "Anatomy",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "nasal cavity",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "polypoid mass",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "inverted papilloma",
+    "head_type": "Disease",
+    "relation": "SITE_OF",
+    "tail": "squamous cell carcinoma",
+    "tail_type": "Disease",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "Anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "adhesions",
+    "tail_type": "Finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part1"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "adhesions",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "adhesions",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "moderate",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "adhesions",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "right middle turbinate",
+    "tail_type": "anatomy",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "septum",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "adhesions",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "adhesions",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "significant",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "adhesions",
+    "head_type": "finding",
+    "relation": "LOCATED_IN",
+    "tail": "left middle turbinate",
+    "tail_type": "anatomy",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "septorhinoplasty",
+    "head_type": "disease",
+    "relation": "SITE_OF",
+    "tail": "left middle turbinate",
+    "tail_type": "anatomy",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "right middle meatal antrostomy",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "total stenosis",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "left posterior fontanelle",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "retracted",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "maxillary atelectasis",
+    "head_type": "disease",
+    "relation": "SITE_OF",
+    "tail": "left posterior fontanelle",
+    "tail_type": "anatomy",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "sphenoethmoid recess",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "bony structure",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "bony structure",
+    "head_type": "finding",
+    "relation": "MODIFIED_BY",
+    "tail": "polypoid",
+    "tail_type": "modifier",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "nasal blockage",
+    "head_type": "finding",
+    "relation": "SUGGESTIVE_OF",
+    "tail": "nasal polyp",
+    "tail_type": "disease",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  },
+  {
+    "head": "middle turbinate",
+    "head_type": "anatomy",
+    "relation": "HAS_FINDING",
+    "tail": "tubular",
+    "tail_type": "finding",
+    "source_book": "nose",
+    "source_section": "Pathologies likely to be missed without nasal endoscopy_part2"
+  }
+]

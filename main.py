@@ -54,6 +54,7 @@ from baselines.finetune_lora import FinetuneLoRA
 from baselines.rag_retrieval import RAGInference
 from baselines.rag_retrieval.retriever import ImageRetriever
 from baselines.knowledge_graph import KGInference
+from baselines.knowledge_graph.kg_retriever import KGRetriever
 from utils.metrics import compute_metrics
 from utils.logger import setup_logger
 
@@ -97,11 +98,13 @@ def build_method(args):
             top_k=args.top_k,
         )
     elif args.method == "kg":
+        model = build_model(args, adapter_path=args.adapter_path)
+        retriever = KGRetriever(kg_path=args.kg_path)
         return KGInference(
-            model_path=args.model_path,
-            kg_path=args.kg_path,
-            device=args.device,
-            max_new_tokens=args.max_new_tokens,
+            model=model,
+            retriever=retriever,
+            kg_mode=args.kg_mode,
+            top_k=args.top_k,
         )
     else:
         raise ValueError(f"Unknown method: {args.method}")
@@ -234,7 +237,10 @@ def parse_args():
     parser.add_argument("--top_k", type=int, default=3,
                         help="Number of similar images to retrieve (for --method rag)")
     parser.add_argument("--kg_path", type=str, default=None,
-                        help="Path to knowledge graph (for --method kg)")
+                        help="Path to knowledge graph JSON (for --method kg)")
+    parser.add_argument("--kg_mode", type=str, default="pattern_b",
+                        choices=["pattern_a", "pattern_b"],
+                        help="KG retrieval mode: pattern_a (label lookup) or pattern_b (draft-refine)")
 
     # Output
     parser.add_argument("--output_dir", type=str, default=None,

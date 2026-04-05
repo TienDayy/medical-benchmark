@@ -21,3 +21,4 @@ build/
 *.safetensors
 faiss_index/
 lora_adapter/
+.env

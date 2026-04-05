@@ -168,8 +168,34 @@ potential_schema = [
 
 **What**: Given a test image's metadata (organ, classification, normal/abnormal), retrieve relevant KG triples to inject into the VLM prompt.
 
-**Retrieval Pattern A - Classification label lookup** (simplest, start here):
-- Use the image's existing classification (`ear-left`, `nose-right`, etc.) and normality status as entry points
+#### Analysis: What each knowledge source contributes
+
+After extracting triples from both textbooks and dataset, we observed:
+
+**Textbook triples** provide high-level clinical knowledge:
+- `(otorrhea) -[SUGGESTIVE_OF]-> (cholesteatoma)` — differential diagnosis
+- `(cholesteatoma) -[SITE_OF]-> (tympanic membrane)` — disease-anatomy mapping
+- These are **diagnostic-level** relationships, not directly in the output format
+
+**Dataset triples** provide co-occurrence patterns:
+- `(tympanic membrane) -[HAS_FINDING]-> (thickened)` + `(thickened) -[MODIFIED_BY]-> (slightly)`
+- These match the output format but are essentially a **lossy compression of what RAG already provides**
+
+**Key insight**: The task is description generation (observational), not diagnosis. RAG already provides example descriptions from similar images in the exact output format. A simple KG label lookup (Pattern A) dumps many irrelevant triples into the prompt, adding noise rather than signal.
+
+**Predicted performance impact**:
+
+| Method | Predicted BLEU-1 | Rationale |
+|--------|-----------------|-----------|
+| RAG+LoRA (current best) | 0.484 | Baseline |
+| KG Pattern A + LoRA | ~0.43-0.46 | Noise from irrelevant triples, prompt mismatch |
+| KG Pattern A + RAG + LoRA | ~0.48-0.50 | Marginal gain, KG adds little over RAG |
+| **KG Pattern B + LoRA** | **~0.50-0.53** | Targeted refinement catches missed findings |
+| **KG Pattern B + RAG + LoRA** | **~0.51-0.54** | Best combination, diminishing returns |
+
+#### Retrieval Pattern A - Classification label lookup (baseline, limited value)
+
+- Use the image's classification (`ear-left`, `nose-right`, etc.) and normality status as entry points
 - Query: find all triples where Anatomy belongs to the given organ region
 - Example for `ear-left, abnormal`:
   ```
@@ -180,17 +206,59 @@ potential_schema = [
   ```
 - Filter to only abnormal-associated triples if classification is abnormal
 - Return top-N most relevant triples (ranked by frequency in training data or graph centrality)
+- **Limitation**: dumps all possible findings for an organ into the prompt — most are irrelevant to the specific image. The VLM already knows general anatomy; what it needs is image-specific guidance.
 
-**Retrieval Pattern B - Draft-then-refine** (more sophisticated):
-1. Generate a draft caption using the VLM (direct inference, no KG)
-2. Run NER on the draft to extract anatomy/finding entities
-3. Query the KG for those specific entities to get related triples (co-occurring findings, diseases, typical modifiers)
-4. Construct enriched prompt with draft + KG triples
-5. Generate refined caption
-- Requires scispaCy for NER, two VLM passes per image
-- Expected: better precision because queries are based on what the VLM actually sees
+#### Retrieval Pattern B - Draft-then-refine (recommended, best ROI)
 
-**Recommended**: Implement Pattern A first. It's simple, fast (single VLM pass), and directly comparable to the existing baselines. Pattern B can be added as a `--kg_mode` flag later.
+This is the approach validated by RADAR (Hou et al., ACL 2025) with 15-25% improvement and notably fewer hallucinated findings. The KG is not for generating from scratch — it's for **refining and completing** a draft.
+
+**Pipeline**:
+```
+Image -> VLM Pass 1 (draft) -> NER -> KG Query -> Enriched Prompt -> VLM Pass 2 (refined)
+```
+
+**Detailed steps**:
+1. **Draft generation**: LoRA fine-tuned model generates initial description
+   - e.g., *"the tympanic membrane is thickened"*
+2. **Entity extraction**: scispaCy NER (`en_ner_bionlp13cg_md`) extracts entities from draft
+   - Extracted: `tympanic membrane` (Anatomy), `thickened` (Finding)
+3. **Targeted KG query**: For each extracted entity, query the KG for:
+   - **Co-occurring findings**: what other findings commonly appear with `thickened tympanic membrane`?
+     - -> `cone of light not visualized` (dataset KG, high frequency co-occurrence)
+     - -> `slightly thickened posteriorly` (dataset KG, common modifier pattern)
+   - **Clinical implications**: what does this finding suggest?
+     - -> `thickened tympanic membrane SUGGESTIVE_OF chronic otitis media` (textbook KG)
+   - **Related anatomy**: what other structures should be checked?
+     - -> `cone of light PART_OF tympanic membrane` (textbook KG)
+4. **Construct refinement prompt**:
+   ```
+   Your initial description of this {organ} endoscopic image:
+   "{draft}"
+
+   Related clinical knowledge:
+   - "thickened tympanic membrane" commonly co-occurs with: cone of light not visualized
+   - "thickened" is typically modified by: slightly, posteriorly
+   - cone of light is part of tympanic membrane (check if visible)
+
+   Review your description. Add any missing findings you can observe in the image.
+   Output the final description in plain text, one finding per line.
+   ```
+5. **Refined generation**: VLM generates final description with missing findings added
+
+**Why Pattern B works better than Pattern A**:
+- Queries KG with what the model **actually detected** — returns only relevant triples
+- Acts as a **"what else should I look for?"** checklist, not a knowledge dump
+- Textbook triples provide clinical plausibility validation
+- Dataset triples provide co-occurrence statistics (what findings commonly appear together)
+
+**Trade-offs**:
+- 2x inference cost (two VLM passes per image)
+- Requires scispaCy as additional dependency
+- More complex pipeline
+
+**Implementation**: Add `--kg_mode` flag: `pattern_a` (label lookup) or `pattern_b` (draft-refine). Default to Pattern B.
+
+**Recommended**: Implement Pattern A first as a quick baseline, then Pattern B for the real performance gains. The comparison between A and B itself is a publishable finding.
 
 ### Step 7: Prompt Design
 
@@ -245,8 +313,14 @@ If the image appears normal, simply write "normal".
 3. **`baselines/knowledge_graph/method.py`** - KGInference class
    - Extends `BaseMethod`
    - Takes a model wrapper (MedGemma base or LoRA fine-tuned) + KG retriever
-   - Builds prompt with KG triples, calls model
-   - Supports batch inference
+   - `--kg_mode pattern_a`: single pass, KG triples from label lookup
+   - `--kg_mode pattern_b`: two-pass draft-then-refine pipeline:
+     1. Generate draft with the VLM
+     2. Extract entities from draft using scispaCy NER
+     3. Query KG for co-occurring findings, modifiers, and clinical implications
+     4. Build refinement prompt with draft + targeted KG context
+     5. Generate refined description
+   - Supports batch inference (for Pattern A; Pattern B is sequential due to draft dependency)
 
 4. **`prompts/prompt_templates.py`** - Update `KNOWLEDGE_GRAPH` template
    - Add `classification` parameter
@@ -309,7 +383,7 @@ This follows the MedGraphRAG pattern: textbooks as ontology (KG), dataset as ins
 | `docling` | PDF to markdown conversion | `pip install docling` |
 | `neo4j-graphrag` | Triple extraction + KG pipeline | `pip install neo4j-graphrag` |
 | `neo4j` | Graph database (optional) | Community Edition or AuraDB free tier |
-| `scispacy` | Biomedical NER (optional, for validation) | `pip install scispacy` + model download |
+| `scispacy` | Biomedical NER (required for Pattern B draft-refine) | `pip install scispacy` + `pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bionlp13cg_md-0.5.4.tar.gz` |
 | `medcat` | SNOMED-CT entity linking (optional) | `pip install medcat` |
 | LLM API | For triple extraction (GPT-4o-mini or Claude) | API key required |
 
@@ -319,22 +393,78 @@ This follows the MedGraphRAG pattern: textbooks as ontology (KG), dataset as ins
 
 - **Graph size**: ~200-500 unique entities, ~1,000-3,000 triples
 - **KG provides** what flat RAG cannot: structured anatomy-finding-disease relationships, typical co-occurrences, and differential diagnosis information from textbooks
-- **Expected improvement**: 10-15% over flat RAG (based on KG-LLaVA, KARGEN benchmarks)
+
+### Realistic Performance Predictions
+
+Based on analysis of extracted triples vs. dataset descriptions:
+
+| Method | Predicted BLEU-1 | Improvement over RAG+LoRA | Notes |
+|--------|-----------------|---------------------------|-------|
+| KG Pattern A (label lookup) | ~0.43-0.46 | -5 to -10% | Irrelevant triples add noise |
+| KG Pattern A + RAG + LoRA | ~0.48-0.50 | -1 to +3% | Marginal, KG adds little over RAG |
+| **KG Pattern B (draft-refine) + LoRA** | **~0.50-0.53** | **+3 to +10%** | Targeted refinement catches missed findings |
+| **KG Pattern B + RAG + LoRA** | **~0.51-0.54** | **+5 to +12%** | Best combination |
+
+**Why Pattern A underperforms**: It dumps all organ-level findings into the prompt. The model already knows general anatomy — it needs image-specific guidance, not a knowledge encyclopedia.
+
+**Why Pattern B should work**: The VLM's draft tells us what it detected. The KG then answers "what commonly co-occurs with what you see?" — filling in findings the model missed. This is the RADAR approach (ACL 2025) which showed 15-25% improvement.
+
+**Key insight**: The KG's value is not in replacing RAG but in **refinement** — catching missed co-occurring findings and validating clinical plausibility. The comparison between Pattern A and Pattern B is itself a publishable finding.
+
 - **Novel contribution**: No published KG work exists for ENT endoscopy specifically
 
 ---
 
-## 6. Summary of Approach
+## 6. Incremental Updates
+
+A key advantage of the KG approach: **new textbooks can be added without retraining any model**.
+
+- Run `kg_builder.py --mode append` on the new PDF
+- Entity resolution automatically merges new entities with existing ones
+- New triples (especially `SUGGESTIVE_OF` and `SITE_OF`) immediately enrich retrieval
+- No GPU, no retraining, no re-indexing — just extract and merge
+
+This makes KG the only baseline that improves with new *knowledge sources* (not just new labeled data).
+
+---
+
+## 7. Summary of Approach
+
+### KG Construction (one-time)
 
 ```
-[Textbook PDFs] --Docling--> [Markdown] --LLM/SimpleKGPipeline--> [KG Triples]
-                                                                        |
-[Dataset Descriptions] --------LLM/SimpleKGPipeline---------------->   |
-                                                                        v
-                                                                  [ENT Knowledge Graph]
-                                                                        |
-                                                               (query by organ/classification)
-                                                                        |
-                                                                        v
-[Test Image + Classification] -----> [KG Triples for this organ] + [Image] --> [VLM] --> [Description]
+[Textbook PDFs] --Docling--> [Markdown] --GPT-4o-mini--> [KG Triples (textbook)]
+                                                                  |
+[Dataset Descriptions] --------GPT-4o-mini--------------> [KG Triples (dataset)]
+                                                                  |
+                                                                  v
+                                                     [Entity Resolution + Merge]
+                                                                  |
+                                                                  v
+                                                        [ENT Knowledge Graph]
+                                                         (JSON or Neo4j)
 ```
+
+### Pattern A — Label Lookup (baseline, single VLM pass)
+
+```
+[Test Image + Classification] --> query KG by organ --> [All organ triples] + [Image] --> [VLM] --> [Description]
+```
+
+### Pattern B — Draft-then-Refine (recommended, two VLM passes)
+
+```
+[Test Image] --> [VLM Pass 1] --> [Draft Description]
+                                        |
+                                   [scispaCy NER]
+                                        |
+                                   extract entities
+                                        |
+                                   [KG Query: co-occurring findings,
+                                    modifiers, clinical implications]
+                                        |
+                                        v
+[Test Image] + [Draft] + [Targeted KG Context] --> [VLM Pass 2] --> [Refined Description]
+```
+
+Pattern B is the recommended approach. The KG's value is not in replacing RAG but in **refinement** — the draft tells us what the model detected, and the KG tells us what it might have missed.

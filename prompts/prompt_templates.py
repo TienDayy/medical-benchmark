@@ -53,14 +53,38 @@ class PromptTemplates:
     )
 
     # ------------------------------------------------------------------ #
-    #  Baseline 4 - Knowledge Graph
+    #  Baseline 4 - Knowledge Graph (Pattern A: label lookup)
     # ------------------------------------------------------------------ #
     KNOWLEDGE_GRAPH = (
-        "You are an expert ENT physician. "
-        "Given the following endoscopic image of the {organ} region, "
-        "and the relevant medical knowledge extracted from a knowledge graph:\n\n"
+        "This is an endoscopic image of the {organ} region "
+        "(classification: {classification}). "
+        "Below is relevant clinical knowledge from a medical knowledge graph:\n\n"
         "{kg_context}\n\n"
-        "Provide a detailed clinical description of the findings in the image."
+        "Based on the image and the clinical knowledge above, "
+        "describe the clinical findings concisely in plain text. "
+        "List each finding on a separate line. "
+        "Do NOT use bullet points, headers, bold text, or markdown formatting. "
+        "Do NOT explain or elaborate. Only state the observable findings. "
+        "If the image appears normal, simply write \"normal\"."
+    )
+
+    # ------------------------------------------------------------------ #
+    #  Baseline 4 - Knowledge Graph (Pattern B: draft-then-refine)
+    # ------------------------------------------------------------------ #
+    KNOWLEDGE_GRAPH_REFINE = (
+        "This is an endoscopic image of the {organ} region "
+        "(classification: {classification}). "
+        "Your initial description of this image was:\n"
+        "\"{draft}\"\n\n"
+        "Related clinical knowledge from the knowledge graph:\n"
+        "{kg_context}\n\n"
+        "Review your initial description against the knowledge above. "
+        "Add any findings you may have missed that are visible in the image. "
+        "Remove any findings that are not observable. "
+        "Output the final description concisely in plain text. "
+        "List each finding on a separate line. "
+        "Do NOT use bullet points, headers, bold text, or markdown formatting. "
+        "If the image appears normal, simply write \"normal\"."
     )
 
     @classmethod
@@ -90,8 +114,18 @@ class PromptTemplates:
         )
 
     @classmethod
-    def format_knowledge_graph(cls, organ: str, kg_context: str) -> str:
+    def format_knowledge_graph(cls, organ: str, classification: str, kg_context: str) -> str:
         return cls.KNOWLEDGE_GRAPH.format(
             organ=organ,
+            classification=classification,
+            kg_context=kg_context,
+        )
+
+    @classmethod
+    def format_knowledge_graph_refine(cls, organ: str, classification: str, draft: str, kg_context: str) -> str:
+        return cls.KNOWLEDGE_GRAPH_REFINE.format(
+            organ=organ,
+            classification=classification,
+            draft=draft,
             kg_context=kg_context,
         )

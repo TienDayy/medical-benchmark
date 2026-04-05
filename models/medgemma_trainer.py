@@ -96,14 +96,31 @@ class MedGemmaTrainer(BaseModelTrainer):
             modules_to_save=["lm_head", "embed_tokens"],
         )
 
-    def _datapoints_to_hf_dataset(self, data_points: list[DataPoint]) -> Dataset:
-        """Convert DataPoints to a HuggingFace Dataset with 'image' and 'messages' columns."""
+    def _datapoints_to_hf_dataset(
+        self,
+        data_points: list[DataPoint],
+        rag_contexts: dict[str, str] = None,
+    ) -> Dataset:
+        """Convert DataPoints to a HuggingFace Dataset with 'image' and 'messages' columns.
+
+        Args:
+            data_points: List of training DataPoints.
+            rag_contexts: Optional dict mapping image_path -> formatted retrieved descriptions.
+                          When provided, uses the RAG prompt template instead of the standard one.
+        """
         records = []
         for dp in data_points:
-            prompt = PromptTemplates.format_finetune_lora(
-                organ=dp.organ,
-                classification=dp.classification,
-            )
+            if rag_contexts and dp.image_path in rag_contexts:
+                prompt = PromptTemplates.format_rag_retrieval(
+                    organ=dp.organ,
+                    classification=dp.classification,
+                    retrieved_descriptions=rag_contexts[dp.image_path],
+                )
+            else:
+                prompt = PromptTemplates.format_finetune_lora(
+                    organ=dp.organ,
+                    classification=dp.classification,
+                )
             messages = [
                 {
                     "role": "user",
@@ -166,6 +183,7 @@ class MedGemmaTrainer(BaseModelTrainer):
         train_data: list[DataPoint],
         val_data: list[DataPoint] = None,
         output_dir: str = "./lora_adapter",
+        rag_contexts: dict[str, str] = None,
     ):
         """
         Fine-tune MedGemma with QLoRA on ENT training data.
@@ -174,6 +192,8 @@ class MedGemmaTrainer(BaseModelTrainer):
             train_data: List of training DataPoints.
             val_data: Optional validation DataPoints (a subset is used for eval).
             output_dir: Directory to save the trained LoRA adapter.
+            rag_contexts: Optional dict mapping image_path -> formatted retrieved
+                          descriptions. When provided, training uses the RAG prompt.
         """
         # Load model
         model, processor = self._load_model_and_processor()
@@ -182,12 +202,12 @@ class MedGemmaTrainer(BaseModelTrainer):
 
         # Convert to HF datasets
         logger.info(f"Preparing training dataset ({len(train_data)} samples)...")
-        train_dataset = self._datapoints_to_hf_dataset(train_data)
+        train_dataset = self._datapoints_to_hf_dataset(train_data, rag_contexts)
 
         eval_dataset = None
         if val_data:
             logger.info(f"Preparing validation dataset ({len(val_data)} samples)...")
-            val_dataset = self._datapoints_to_hf_dataset(val_data)
+            val_dataset = self._datapoints_to_hf_dataset(val_data, rag_contexts)
             # Use a subset for faster evaluation
             subset_size = min(self.val_subset_size, len(val_dataset))
             eval_dataset = val_dataset.shuffle(seed=42).select(range(subset_size))

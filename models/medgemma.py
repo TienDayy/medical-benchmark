@@ -1,5 +1,6 @@
 import torch
-from transformers import pipeline, AutoProcessor
+from transformers import pipeline, AutoProcessor, AutoModelForImageTextToText
+from peft import PeftModel
 from PIL import Image
 
 from models.base_model import BaseModelInference
@@ -29,14 +30,22 @@ class MedGemmaInference(BaseModelInference):
         self.batch_size = batch_size
 
         if adapter_path:
-            # Load fine-tuned model: pipeline loads base + adapter from adapter_path
-            logger.info(f"Loading MedGemma with LoRA adapter from {adapter_path} ...")
+            # Load base model + merge LoRA adapter via PEFT
+            logger.info(f"Loading MedGemma base model from {model_path} ...")
+            base_model = AutoModelForImageTextToText.from_pretrained(
+                model_path,
+                torch_dtype=torch_dtype,
+            )
+            logger.info(f"Loading LoRA adapter from {adapter_path} ...")
+            model = PeftModel.from_pretrained(base_model, adapter_path)
+            model = model.merge_and_unload()
+            model = model.to(device)
+
             processor = AutoProcessor.from_pretrained(model_path)
-            # Left padding for inference (as per MedGemma notebook)
             processor.tokenizer.padding_side = "left"
             self.pipe = pipeline(
                 "image-text-to-text",
-                model=adapter_path,
+                model=model,
                 processor=processor,
                 torch_dtype=torch_dtype,
                 device=device,

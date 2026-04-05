@@ -36,15 +36,20 @@ class PromptTemplates:
 
     # ------------------------------------------------------------------ #
     #  Baseline 3 - RAG Retrieval
+    #  Same base instruction as Direct Inference, but with retrieved
+    #  descriptions from similar training images as additional context.
     # ------------------------------------------------------------------ #
     RAG_RETRIEVAL = (
-        "You are an expert ENT physician. "
-        "Given the following endoscopic image of the {organ} region, "
-        "and the reference descriptions from similar images below, "
-        "provide a detailed clinical description of the findings.\n\n"
-        "Reference descriptions from similar cases:\n"
+        "This is an endoscopic image of the {organ} region "
+        "(classification: {classification}). "
+        "Below are descriptions from similar endoscopic images for reference:\n\n"
         "{retrieved_descriptions}\n\n"
-        "Now describe the given image:"
+        "Based on the image and the references above, "
+        "describe the clinical findings concisely in plain text. "
+        "List each finding on a separate line. "
+        "Do NOT use bullet points, headers, bold text, or markdown formatting. "
+        "Do NOT explain or elaborate. Only state the observable findings. "
+        "If the image appears normal, simply write \"normal\"."
     )
 
     # ------------------------------------------------------------------ #
@@ -77,9 +82,10 @@ class PromptTemplates:
         )
 
     @classmethod
-    def format_rag_retrieval(cls, organ: str, retrieved_descriptions: str) -> str:
+    def format_rag_retrieval(cls, organ: str, classification: str, retrieved_descriptions: str) -> str:
         return cls.RAG_RETRIEVAL.format(
             organ=organ,
+            classification=classification,
             retrieved_descriptions=retrieved_descriptions,
         )
 

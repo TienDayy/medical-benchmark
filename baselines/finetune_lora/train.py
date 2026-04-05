@@ -3,6 +3,8 @@ Training script for LoRA fine-tuning on the ENT dataset.
 
 Usage:
     cd medical-benchmark
+
+    # Standard LoRA training
     python -m baselines.finetune_lora.train \
         --model_path google/medgemma-4b-it \
         --dataset_dir ../dataset \
@@ -11,12 +13,30 @@ Usage:
         --output_dir ./lora_medgemma \
         --num_epochs 3 \
         --batch_size 4
+
+    # RAG-augmented LoRA training (train with retrieved descriptions in prompt)
+    python -m baselines.finetune_lora.train \
+        --model_path google/medgemma-4b-it \
+        --dataset_dir ../dataset \
+        --image_dir ../ent_images \
+        --split_dir ../splitted_data_id \
+        --output_dir ./lora_medgemma_rag \
+        --use_rag \
+        --index_path ../faiss_index \
+        --top_k 3 \
+        --num_epochs 3 \
+        --batch_size 4
 """
 
 import argparse
+import json
 import os
 import random
 import sys
+
+import numpy as np
+import torch
+from tqdm import tqdm
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".."))
@@ -26,6 +46,82 @@ from models.medgemma_trainer import MedGemmaTrainer
 from utils.logger import setup_logger
 
 logger = setup_logger(__name__)
+
+
+def build_rag_contexts(
+    data_points,
+    index_path: str,
+    metadata_path: str,
+    embedding_model: str = "google/medsiglip-448",
+    top_k: int = 3,
+    device: str = "cuda",
+) -> dict[str, str]:
+    """
+    For each data point, retrieve top-k similar images (excluding itself)
+    and format their descriptions as RAG context.
+
+    Returns:
+        Dict mapping image_path -> formatted retrieved descriptions string.
+    """
+    from transformers import AutoModel, AutoProcessor
+    import faiss
+
+    logger.info(f"Building RAG contexts (top_k={top_k})...")
+    logger.info(f"Loading MedSigLIP from {embedding_model} ...")
+    model = AutoModel.from_pretrained(embedding_model).to(device)
+    processor = AutoProcessor.from_pretrained(embedding_model)
+    model.eval()
+
+    logger.info(f"Loading FAISS index from {index_path} ...")
+    index = faiss.read_index(index_path)
+
+    with open(metadata_path, "r", encoding="utf-8") as f:
+        metadata = json.load(f)
+
+    # Build a set of metadata image paths for fast lookup
+    meta_paths = [m["image_path"] for m in metadata]
+
+    rag_contexts = {}
+    batch_size = 32
+
+    for start in tqdm(range(0, len(data_points), batch_size), desc="Building RAG contexts"):
+        batch = data_points[start : start + batch_size]
+        images = [dp.load_image() for dp in batch]
+
+        inputs = processor(images=images, return_tensors="pt", padding=True).to(device)
+        with torch.no_grad():
+            outputs = model.get_image_features(**inputs)
+            embeddings = outputs.pooler_output
+        embeddings = embeddings / embeddings.norm(dim=-1, keepdim=True)
+        query_vecs = embeddings.cpu().numpy().astype(np.float32)
+
+        # Retrieve top_k+1 to skip self
+        scores, indices = index.search(query_vecs, top_k + 1)
+
+        for i, dp in enumerate(batch):
+            lines = []
+            count = 0
+            for score, idx in zip(scores[i], indices[i]):
+                if idx < 0:
+                    continue
+                # Skip self (same image path)
+                if meta_paths[idx] == dp.image_path:
+                    continue
+                meta = metadata[idx]
+                count += 1
+                lines.append(
+                    f"[Case {count}] ({meta['classification']}, {meta['abnormality_type']}): "
+                    f"{meta['description_en']}"
+                )
+                if count >= top_k:
+                    break
+            rag_contexts[dp.image_path] = "\n".join(lines)
+
+    # Cleanup MedSigLIP from GPU
+    del model
+    torch.cuda.empty_cache()
+    logger.info(f"Built RAG contexts for {len(rag_contexts)} samples.")
+    return rag_contexts
 
 
 def main():
@@ -41,6 +137,16 @@ def main():
                         help="Path to train/test split directory")
     parser.add_argument("--output_dir", type=str, default="./lora_medgemma",
                         help="Directory to save the trained adapter")
+
+    # RAG-augmented training
+    parser.add_argument("--use_rag", action="store_true",
+                        help="Train with RAG prompt (retrieved descriptions in prompt)")
+    parser.add_argument("--index_path", type=str, default=None,
+                        help="Path to FAISS index directory (required if --use_rag)")
+    parser.add_argument("--embedding_model", type=str, default="google/medsiglip-448",
+                        help="Embedding model for retrieval")
+    parser.add_argument("--top_k", type=int, default=3,
+                        help="Number of similar images to retrieve")
 
     # LoRA config
     parser.add_argument("--lora_r", type=int, default=16)
@@ -65,6 +171,9 @@ def main():
 
     args = parser.parse_args()
 
+    if args.use_rag and not args.index_path:
+        parser.error("--index_path is required when --use_rag is set")
+
     # Load dataset
     logger.info("Loading ENT dataset...")
     dataset = ENTDataset(
@@ -81,6 +190,18 @@ def main():
     val_data = all_train_data[:val_size]
     train_data = all_train_data[val_size:]
     logger.info(f"Train: {len(train_data)} samples, Val (from train split): {len(val_data)} samples")
+
+    # Build RAG contexts if enabled
+    rag_contexts = None
+    if args.use_rag:
+        logger.info("RAG-augmented training enabled.")
+        rag_contexts = build_rag_contexts(
+            data_points=all_train_data,  # build for both train and val
+            index_path=os.path.join(args.index_path, "index.faiss"),
+            metadata_path=os.path.join(args.index_path, "metadata.json"),
+            embedding_model=args.embedding_model,
+            top_k=args.top_k,
+        )
 
     # Create trainer
     trainer = MedGemmaTrainer(
@@ -106,6 +227,7 @@ def main():
         train_data=train_data,
         val_data=val_data,
         output_dir=args.output_dir,
+        rag_contexts=rag_contexts,
     )
 
 

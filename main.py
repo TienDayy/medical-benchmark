@@ -52,6 +52,7 @@ from models.medgemma import MedGemmaInference
 from baselines.direct_inference import DirectInference
 from baselines.finetune_lora import FinetuneLoRA
 from baselines.rag_retrieval import RAGInference
+from baselines.rag_retrieval.retriever import ImageRetriever
 from baselines.knowledge_graph import KGInference
 from utils.metrics import compute_metrics
 from utils.logger import setup_logger
@@ -83,12 +84,17 @@ def build_method(args):
         model = build_model(args, adapter_path=args.adapter_path)
         return FinetuneLoRA(model=model)
     elif args.method == "rag":
-        return RAGInference(
-            model_path=args.model_path,
-            index_path=args.index_path,
-            image_dir=args.image_dir,
+        model = build_model(args, adapter_path=args.adapter_path)
+        retriever = ImageRetriever(
+            index_path=os.path.join(args.index_path, "index.faiss"),
+            metadata_path=os.path.join(args.index_path, "metadata.json"),
+            embedding_model=args.embedding_model,
             device=args.device,
-            max_new_tokens=args.max_new_tokens,
+        )
+        return RAGInference(
+            model=model,
+            retriever=retriever,
+            top_k=args.top_k,
         )
     elif args.method == "kg":
         return KGInference(
@@ -220,9 +226,13 @@ def parse_args():
 
     # Method-specific args
     parser.add_argument("--adapter_path", type=str, default=None,
-                        help="Path to LoRA adapter (for --method lora)")
+                        help="Path to LoRA adapter (for --method lora or rag)")
     parser.add_argument("--index_path", type=str, default=None,
-                        help="Path to FAISS index (for --method rag)")
+                        help="Path to FAISS index directory (for --method rag)")
+    parser.add_argument("--embedding_model", type=str, default="google/medsiglip-448",
+                        help="Embedding model for retrieval (for --method rag)")
+    parser.add_argument("--top_k", type=int, default=3,
+                        help="Number of similar images to retrieve (for --method rag)")
     parser.add_argument("--kg_path", type=str, default=None,
                         help="Path to knowledge graph (for --method kg)")
 

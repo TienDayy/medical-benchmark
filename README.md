@@ -28,8 +28,8 @@ Data is pre-split into train/test sets via ID lists in `splitted_data_id/`.
 | # | Method | Description | Status |
 |---|--------|-------------|--------|
 | 1 | **Direct Inference** | Feed image + prompt directly to a VLM, no training | Implemented |
-| 2 | **LoRA Fine-tune** | Fine-tune VLM with LoRA on training set, then infer | Skeleton |
-| 3 | **RAG Retrieval** | Retrieve similar images from train set, use their descriptions as context | Skeleton |
+| 2 | **LoRA Fine-tune** | Fine-tune VLM with QLoRA/LoRA on training set, then infer | Implemented |
+| 3 | **RAG Retrieval** | Retrieve similar images (MedSigLIP + FAISS), use their descriptions as context | Implemented |
 | 4 | **Knowledge Graph** | Extract medical knowledge graph, use as context for generation | Skeleton |
 
 ## Project Structure
@@ -41,7 +41,9 @@ ent_benchmark/
 │
 ├── models/                          # Model wrappers (one per VLM backend)
 │   ├── base_model.py                # BaseModelInference (abstract interface)
-│   └── medgemma.py                  # MedGemmaInference (google/medgemma-4b-it)
+│   ├── base_trainer.py              # BaseModelTrainer (abstract interface for fine-tuning)
+│   ├── medgemma.py                  # MedGemmaInference (google/medgemma-4b-it)
+│   └── medgemma_trainer.py          # MedGemmaTrainer (QLoRA fine-tuning)
 │
 ├── data_loader/
 │   └── dataset.py                   # ENTDataset + DataPoint dataclass
@@ -52,11 +54,11 @@ ent_benchmark/
 ├── baselines/
 │   ├── base_method.py               # BaseMethod (abstract: inference, batch_inference)
 │   ├── direct_inference/method.py   # DirectInference (fully implemented)
-│   ├── finetune_lora/method.py      # FinetuneLoRA (skeleton)
-│   ├── finetune_lora/train.py       # LoRA training script (skeleton)
-│   ├── rag_retrieval/method.py      # RAGInference (skeleton)
-│   ├── rag_retrieval/retriever.py   # ImageRetriever - CLIP + FAISS (skeleton)
-│   ├── rag_retrieval/index_builder.py # Build FAISS index (skeleton)
+│   ├── finetune_lora/method.py      # FinetuneLoRA (fully implemented)
+│   ├── finetune_lora/train.py       # LoRA training CLI entry point
+│   ├── rag_retrieval/method.py      # RAGInference (fully implemented)
+│   ├── rag_retrieval/retriever.py   # ImageRetriever - MedSigLIP + FAISS
+│   ├── rag_retrieval/index_builder.py # Build FAISS index from training images
 │   ├── knowledge_graph/method.py    # KGInference (skeleton)
 │   └── knowledge_graph/kg_builder.py # Build knowledge graph (skeleton)
 │
@@ -90,6 +92,137 @@ python main.py \
     --prompt_mode detailed \
     --batch_size 4
 ```
+
+### LoRA Fine-tune (Baseline 2)
+
+**Step 1: Train the LoRA adapter**
+
+```bash
+python baselines/finetune_lora/train.py \
+    --model_path google/medgemma-4b-it \
+    --dataset_dir ../dataset \
+    --image_dir ../ent_images \
+    --split_dir ../splitted_data_id \
+    --output_dir ../lora_medgemma \
+    --num_epochs 3 \
+    --batch_size 4 \
+    --learning_rate 2e-4 \
+    --val_ratio 0.1
+```
+
+Training uses QLoRA (4-bit quantization + LoRA adapters) by default. The validation set is split from the training set (90/10), the test set is never used during training.
+
+**Step 2: Run inference with the trained adapter**
+
+```bash
+python main.py \
+    --method lora \
+    --model_path google/medgemma-4b-it \
+    --adapter_path ../lora_medgemma \
+    --dataset_dir ../dataset \
+    --image_dir ../ent_images \
+    --split_dir ../splitted_data_id \
+    --output_dir ../ent_lora_infer \
+    --output_csv ../ent_lora_infer/evaluation_lora.csv \
+    --batch_size 4
+```
+
+**Run training in tmux:**
+
+```bash
+tmux new-session -d -s ent_train 'source activate ent_bench && cd /path/to/medical-benchmark && python baselines/finetune_lora/train.py --model_path google/medgemma-4b-it --dataset_dir ../dataset --image_dir ../ent_images --split_dir ../splitted_data_id --output_dir ../lora_medgemma --num_epochs 3 --batch_size 4 2>&1 | tee train.log; exec bash'
+tmux attach -t ent_train
+```
+
+**Run LoRA inference in tmux:**
+
+```bash
+tmux new-session -d -s ent_lora 'source activate ent_bench && cd /path/to/medical-benchmark && python main.py --method lora --model_path google/medgemma-4b-it --adapter_path ../lora_medgemma --dataset_dir ../dataset --image_dir ../ent_images --split_dir ../splitted_data_id --output_dir ../ent_lora_infer --output_csv ../ent_lora_infer/evaluation_lora.csv --batch_size 4 2>&1 | tee lora_infer.log; exec bash'
+tmux attach -t ent_lora
+```
+
+#### Training CLI Arguments
+
+| Argument | Description | Default |
+|----------|-------------|---------|
+| `--model_path` | HuggingFace model ID | `google/medgemma-4b-it` |
+| `--dataset_dir` | Path to annotation JSONs | Required |
+| `--image_dir` | Path to image directory | Required |
+| `--split_dir` | Path to train/test split ID directory | Required |
+| `--output_dir` | Directory to save LoRA adapter | `./lora_adapter` |
+| `--num_epochs` | Number of training epochs | 3 |
+| `--batch_size` | Training batch size per device | 4 |
+| `--gradient_accumulation_steps` | Gradient accumulation steps | 4 |
+| `--learning_rate` | Learning rate | 2e-4 |
+| `--val_ratio` | Fraction of train set used for validation | 0.1 |
+| `--seed` | Random seed | 42 |
+
+### RAG Retrieval (Baseline 3)
+
+Uses MedSigLIP (`google/medsiglip-448`) to embed training images into a FAISS index. At inference time, retrieves the top-k most similar training images and inserts their descriptions as context into the prompt.
+
+**Step 1: Build the FAISS index from training images**
+
+```bash
+python -m baselines.rag_retrieval.index_builder \
+    --dataset_dir ../dataset \
+    --image_dir ../ent_images \
+    --split_dir ../splitted_data_id \
+    --output_dir ../faiss_index \
+    --batch_size 32
+```
+
+**Step 2: Run RAG inference**
+
+```bash
+python main.py \
+    --method rag \
+    --model_path google/medgemma-4b-it \
+    --index_path ../faiss_index \
+    --dataset_dir ../dataset \
+    --image_dir ../ent_images \
+    --split_dir ../splitted_data_id \
+    --output_dir ../ent_rag_infer \
+    --output_csv ../ent_rag_infer/evaluation_rag.csv \
+    --batch_size 4 \
+    --top_k 3
+```
+
+RAG also supports a fine-tuned model via `--adapter_path`:
+
+```bash
+python main.py \
+    --method rag \
+    --model_path google/medgemma-4b-it \
+    --adapter_path ../lora_medgemma \
+    --index_path ../faiss_index \
+    --dataset_dir ../dataset \
+    --image_dir ../ent_images \
+    --split_dir ../splitted_data_id \
+    --output_dir ../ent_rag_lora_infer \
+    --output_csv ../ent_rag_lora_infer/evaluation_rag_lora.csv \
+    --batch_size 4 \
+    --top_k 3
+```
+
+**Run in tmux:**
+
+```bash
+# Build index
+tmux new-session -d -s ent_index 'source activate ent_bench && python -m baselines.rag_retrieval.index_builder --dataset_dir ../dataset --image_dir ../ent_images --split_dir ../splitted_data_id --output_dir ../faiss_index 2>&1 | tee index_build.log; exec bash'
+
+# RAG inference (after index is built)
+tmux new-session -d -s ent_rag 'source activate ent_bench && cd /path/to/medical-benchmark && python main.py --method rag --model_path google/medgemma-4b-it --index_path ../faiss_index --dataset_dir ../dataset --image_dir ../ent_images --split_dir ../splitted_data_id --output_dir ../ent_rag_infer --output_csv ../ent_rag_infer/evaluation_rag.csv --batch_size 4 --top_k 3 2>&1 | tee rag_infer.log; exec bash'
+```
+
+#### RAG CLI Arguments
+
+| Argument | Description | Default |
+|----------|-------------|---------|
+| `--index_path` | Path to FAISS index directory (contains index.faiss + metadata.json) | Required |
+| `--embedding_model` | Embedding model for retrieval | `google/medsiglip-448` |
+| `--top_k` | Number of similar images to retrieve | 3 |
+| `--adapter_path` | Optional LoRA adapter for the generation model | None |
 
 ### CLI Arguments
 
@@ -242,16 +375,7 @@ from .method import YourMethod
 
 ### Implementing the Skeleton Baselines
 
-The three skeleton baselines have their class structures and `pass` bodies ready. Here is what each needs:
-
-**LoRA Fine-tune** (`baselines/finetune_lora/`):
-1. `train.py`: Load train data, apply `LoraConfig` via `peft`, train with HF `Trainer`, save adapter
-2. `method.py`: Load base model + adapter with `PeftModel.from_pretrained()`, reuse the same inference logic as DirectInference
-
-**RAG Retrieval** (`baselines/rag_retrieval/`):
-1. `index_builder.py`: Encode all train images with CLIP, build a FAISS index, save index + metadata mapping
-2. `retriever.py`: Load CLIP + FAISS index, encode query image, search top-k, return descriptions
-3. `method.py`: Retrieve similar descriptions, format them into `RAG_RETRIEVAL` prompt template, call model
+The remaining skeleton baseline has its class structure and `pass` body ready. Here is what it needs:
 
 **Knowledge Graph** (`baselines/knowledge_graph/`):
 1. `kg_builder.py`: Extract entities and relations from train descriptions, build and save a graph structure

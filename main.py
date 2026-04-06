@@ -106,6 +106,40 @@ def build_method(args):
             kg_mode=args.kg_mode,
             top_k=args.top_k,
         )
+    elif args.method == "rag_kg_b":
+        from baselines.rag_kg import RAGKGPatternBInference
+        model = build_model(args, adapter_path=args.adapter_path)
+        img_retriever = ImageRetriever(
+            index_path=os.path.join(args.index_path, "index.faiss"),
+            metadata_path=os.path.join(args.index_path, "metadata.json"),
+            embedding_model=args.embedding_model,
+            device=args.device,
+        )
+        kg_retriever = KGRetriever(kg_path=args.kg_path)
+        return RAGKGPatternBInference(
+            model=model,
+            img_retriever=img_retriever,
+            kg_retriever=kg_retriever,
+            top_k=args.top_k,
+            kg_top_k=args.kg_top_k,
+        )
+    elif args.method == "rag_kg":
+        from baselines.rag_kg import RAGKGInference
+        model = build_model(args, adapter_path=args.adapter_path)
+        img_retriever = ImageRetriever(
+            index_path=os.path.join(args.index_path, "index.faiss"),
+            metadata_path=os.path.join(args.index_path, "metadata.json"),
+            embedding_model=args.embedding_model,
+            device=args.device,
+        )
+        kg_retriever = KGRetriever(kg_path=args.kg_path)
+        return RAGKGInference(
+            model=model,
+            img_retriever=img_retriever,
+            kg_retriever=kg_retriever,
+            top_k=args.top_k,
+            kg_top_k=args.kg_top_k if hasattr(args, 'kg_top_k') else 10,
+        )
     else:
         raise ValueError(f"Unknown method: {args.method}")
 
@@ -206,7 +240,7 @@ def parse_args():
 
     # Method selection
     parser.add_argument("--method", type=str, required=True,
-                        choices=["direct", "lora", "rag", "kg"],
+                        choices=["direct", "lora", "rag", "kg", "rag_kg", "rag_kg_b"],
                         help="Baseline method to use")
 
     # Data paths
@@ -241,6 +275,8 @@ def parse_args():
     parser.add_argument("--kg_mode", type=str, default="pattern_b",
                         choices=["pattern_a", "pattern_b"],
                         help="KG retrieval mode: pattern_a (label lookup) or pattern_b (draft-refine)")
+    parser.add_argument("--kg_top_k", type=int, default=10,
+                        help="Number of KG triples to retrieve (for --method kg or rag_kg)")
 
     # Output
     parser.add_argument("--output_dir", type=str, default=None,

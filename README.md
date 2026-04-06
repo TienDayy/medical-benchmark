@@ -30,7 +30,8 @@ Data is pre-split into train/test sets via ID lists in `splitted_data_id/`.
 | 1 | **Direct Inference** | Feed image + prompt directly to a VLM, no training | Implemented |
 | 2 | **LoRA Fine-tune** | Fine-tune VLM with QLoRA/LoRA on training set, then infer | Implemented |
 | 3 | **RAG Retrieval** | Retrieve similar images (MedSigLIP + FAISS), use their descriptions as context | Implemented |
-| 4 | **Knowledge Graph** | Extract medical knowledge graph, use as context for generation | Skeleton |
+| 4 | **Knowledge Graph** | Build ENT KG from textbooks + dataset, use structured triples as context | Implemented |
+| 5 | **RAG + KG Combined** | Combine similar image descriptions + KG triples in one prompt | Implemented |
 
 ## Project Structure
 
@@ -59,8 +60,15 @@ ent_benchmark/
 │   ├── rag_retrieval/method.py      # RAGInference (fully implemented)
 │   ├── rag_retrieval/retriever.py   # ImageRetriever - MedSigLIP + FAISS
 │   ├── rag_retrieval/index_builder.py # Build FAISS index from training images
-│   ├── knowledge_graph/method.py    # KGInference (skeleton)
-│   └── knowledge_graph/kg_builder.py # Build knowledge graph (skeleton)
+│   ├── knowledge_graph/method.py      # KGInference (Pattern A + Pattern B)
+│   ├── knowledge_graph/kg_retriever.py # KG query module (organ lookup + entity-based)
+│   ├── knowledge_graph/kg_builder.py  # Placeholder (see kg_data/ pipeline below)
+│   ├── knowledge_graph/pdf_ingestion.py    # Step 1: PDF -> Markdown (Docling)
+│   ├── knowledge_graph/extract_triples.py  # Step 2: Textbook -> triples (GPT-4o-mini)
+│   ├── knowledge_graph/extract_triples_dataset.py # Step 3: Dataset -> triples
+│   ├── knowledge_graph/build_kg.py    # Step 4-5: Merge, resolve, save KG JSON
+│   ├── knowledge_graph/generate_drafts.py  # Generate drafts for Pattern B training
+│   ├── rag_kg/method.py              # RAGKGInference (combined RAG + KG)
 │
 └── utils/
     ├── metrics.py                   # BLEU, ROUGE, METEOR, BERTScore (via HF evaluate)
@@ -224,11 +232,144 @@ tmux new-session -d -s ent_rag 'source activate ent_bench && cd /path/to/medical
 | `--top_k` | Number of similar images to retrieve | 3 |
 | `--adapter_path` | Optional LoRA adapter for the generation model | None |
 
+### Knowledge Graph (Baseline 4)
+
+Uses a medical knowledge graph built from ENT textbooks (via Docling + GPT-4o-mini extraction) and training set descriptions. The KG contains ~3,000 triples capturing anatomy-finding-disease relationships (e.g., `tympanic membrane -[HAS_FINDING]-> thickened`, `perforated -[SUGGESTIVE_OF]-> cholesteatoma`).
+
+Two retrieval modes:
+
+**Pattern A — Label Lookup** (single VLM pass):
+- Query the KG by organ (ear/nose/throat/vc) to get all relevant triples for that region
+- Inject top-k triples into the prompt as structured clinical knowledge
+- Simple and fast, but can be noisy (many irrelevant triples for the specific image)
+
+```
+[Image] + [KG triples for this organ] + [instruction] --> VLM --> [description]
+```
+
+**Pattern B — Draft-then-Refine** (two VLM passes):
+1. Pass 1: VLM generates a draft description from the image
+2. Extract entities from the draft (e.g., "tympanic membrane", "thickened") using KG entity matching
+3. Query KG for those specific entities to find co-occurring findings, typical modifiers, and clinical implications
+4. Pass 2: VLM refines the draft using the targeted KG context (e.g., "thickened tympanic membrane commonly co-occurs with cone of light not visualized")
+
+```
+[Image] --> VLM Pass 1 --> [draft] --> extract entities --> KG query
+    --> [Image] + [draft] + [targeted KG triples] --> VLM Pass 2 --> [refined description]
+```
+
+Pattern B is more precise (queries based on what the model actually detected) but costs 2x inference time.
+
+**Step 1: Build the KG (one-time pipeline)**
+
+```bash
+# 1a. Convert textbook PDFs to markdown
+python -m baselines.knowledge_graph.pdf_ingestion \
+    --textbook_dir ../final_books \
+    --output_dir ./kg_data/textbook_md
+
+# 1b. Extract triples from textbooks (requires OPENAI_API_KEY in .env)
+python -m baselines.knowledge_graph.extract_triples \
+    --input_dir ./kg_data/textbook_md \
+    --output_dir ./kg_data/triples
+
+# 1c. Extract triples from training descriptions
+python -m baselines.knowledge_graph.extract_triples_dataset \
+    --dataset_dir ../dataset \
+    --split_dir ../splitted_data_id \
+    --output_dir ./kg_data/triples
+
+# 1d. Merge and build final KG
+python -m baselines.knowledge_graph.build_kg \
+    --triples_dir ./kg_data/triples \
+    --output_path ./kg_data/ent_kg.json
+```
+
+**Step 2: Run KG inference**
+
+```bash
+# Pattern A (label lookup, single pass)
+python main.py \
+    --method kg \
+    --model_path google/medgemma-4b-it \
+    --adapter_path ../lora_medgemma_kg \
+    --kg_path ./kg_data/ent_kg.json \
+    --kg_mode pattern_a \
+    --kg_top_k 10 \
+    --dataset_dir ../dataset \
+    --image_dir ../ent_images \
+    --split_dir ../splitted_data_id \
+    --output_dir ../ent_kg_a_infer \
+    --batch_size 4
+
+# Pattern B (draft-then-refine, two passes)
+python main.py \
+    --method kg \
+    --model_path google/medgemma-4b-it \
+    --adapter_path ../lora_medgemma_kg_b \
+    --kg_path ./kg_data/ent_kg.json \
+    --kg_mode pattern_b \
+    --kg_top_k 10 \
+    --dataset_dir ../dataset \
+    --image_dir ../ent_images \
+    --split_dir ../splitted_data_id \
+    --output_dir ../ent_kg_b_infer \
+    --batch_size 1
+```
+
+**Fine-tune with KG prompt:**
+
+```bash
+# Pattern A
+python -m baselines.finetune_lora.train \
+    --use_kg --kg_path ./kg_data/ent_kg.json --kg_top_k 10 \
+    --dataset_dir ../dataset --image_dir ../ent_images --split_dir ../splitted_data_id \
+    --output_dir ../lora_medgemma_kg --num_epochs 3 --batch_size 4
+
+# Pattern B (requires pre-generated drafts)
+python -m baselines.knowledge_graph.generate_drafts \
+    --model_path google/medgemma-4b-it \
+    --dataset_dir ../dataset --image_dir ../ent_images --split_dir ../splitted_data_id \
+    --output_path ./kg_data/train_drafts.json --batch_size 4
+
+python -m baselines.finetune_lora.train \
+    --use_kg_b --kg_path ./kg_data/ent_kg.json --drafts_path ./kg_data/train_drafts.json \
+    --dataset_dir ../dataset --image_dir ../ent_images --split_dir ../splitted_data_id \
+    --output_dir ../lora_medgemma_kg_b --num_epochs 3 --batch_size 4
+```
+
+### RAG + KG Combined (Baseline 5)
+
+Combines both RAG (similar image descriptions) and KG (structured clinical triples) in a single prompt.
+
+```bash
+# Inference
+python main.py \
+    --method rag_kg \
+    --model_path google/medgemma-4b-it \
+    --adapter_path ../lora_medgemma_rag_kg \
+    --index_path ../faiss_index \
+    --kg_path ./kg_data/ent_kg.json \
+    --top_k 3 --kg_top_k 10 \
+    --dataset_dir ../dataset \
+    --image_dir ../ent_images \
+    --split_dir ../splitted_data_id \
+    --output_dir ../ent_rag_kg_infer \
+    --batch_size 4
+
+# Fine-tune with combined RAG+KG prompt
+python -m baselines.finetune_lora.train \
+    --use_rag --index_path ../faiss_index --top_k 3 \
+    --use_kg --kg_path ./kg_data/ent_kg.json --kg_top_k 10 \
+    --dataset_dir ../dataset --image_dir ../ent_images --split_dir ../splitted_data_id \
+    --output_dir ../lora_medgemma_rag_kg --num_epochs 3 --batch_size 4
+```
+
 ### CLI Arguments
 
 | Argument | Description | Default |
 |----------|-------------|---------|
-| `--method` | Baseline to run: `direct`, `lora`, `rag`, `kg` | Required |
+| `--method` | Baseline to run: `direct`, `lora`, `rag`, `kg`, `rag_kg` | Required |
 | `--model_path` | HuggingFace model ID or local path | Required |
 | `--dataset_dir` | Path to annotation JSONs (ear-progress.json, etc.) | Required |
 | `--image_dir` | Path to image directory | Required |
@@ -373,10 +514,27 @@ from .method import YourMethod
 - **Results are saved immediately** after each batch, so partial results survive crashes.
 - **Metrics** use the HuggingFace `evaluate` library (BLEU-1, ROUGE-1, METEOR, BERTScore-F1), consistent across all baselines.
 
-### Implementing the Skeleton Baselines
+## Results
 
-The remaining skeleton baseline has its class structure and `pass` body ready. Here is what it needs:
+Evaluation on the test set (397 samples) using MedGemma-4b-it. Metrics: BLEU-1, ROUGE-1, METEOR, BERTScore-F1.
 
-**Knowledge Graph** (`baselines/knowledge_graph/`):
-1. `kg_builder.py`: Extract entities and relations from train descriptions, build and save a graph structure
-2. `method.py`: Query the KG for relevant context given the image classification, format into `KNOWLEDGE_GRAPH` prompt template, call model
+| # | Method | BLEU-1 | ROUGE-1 | METEOR | BERTScore |
+|---|--------|--------|---------|--------|-----------|
+| 1 | Direct Inference (base) | 0.256 | 0.273 | 0.156 | 0.869 |
+| 2 | LoRA Fine-tune | 0.418 | 0.465 | 0.361 | 0.902 |
+| 3 | RAG top-3 (base) | 0.339 | 0.445 | 0.361 | 0.895 |
+| 4 | RAG top-3 + LoRA (RAG-trained) | **0.484** | **0.526** | **0.402** | **0.913** |
+| 5 | KG Pattern A (base) | 0.171 | 0.290 | 0.275 | 0.868 |
+| 6 | KG Pattern B (base) | 0.258 | 0.279 | 0.168 | 0.869 |
+| 7 | KG Pattern A + LoRA (KG-trained) | 0.358 | 0.402 | 0.346 | 0.888 |
+| 8 | KG Pattern B + LoRA (KG-B-trained) | 0.353 | 0.410 | 0.334 | 0.890 |
+| 9 | RAG + KG Pattern A (base) | 0.314 | 0.427 | 0.355 | 0.891 |
+| 10 | RAG + KG Pattern A + LoRA (combined-trained) | TBD | TBD | TBD | TBD |
+| 11 | RAG + KG Pattern B (base) | TBD | TBD | TBD | TBD |
+| 12 | RAG + KG Pattern B + LoRA (combined-trained) | TBD | TBD | TBD | TBD |
+
+**Key findings:**
+- Fine-tuning with the **same prompt format** used at inference is critical. LoRA models trained without RAG/KG context perform poorly when given that context at inference (prompt mismatch).
+- **RAG + LoRA (RAG-trained)** is the current best. RAG provides example descriptions from similar images in the exact output format.
+- **KG alone underperforms RAG** because organ-level triples are noisy and the task is description generation (observational), not diagnosis. The KG's clinical knowledge (SUGGESTIVE_OF, SITE_OF) doesn't directly map to the output format.
+- **KG Pattern B** (draft-then-refine) performs similarly to Pattern A when fine-tuned, as the model already learned to generate good descriptions in one pass.

@@ -121,6 +121,13 @@ class MedGemmaTrainer(BaseModelTrainer):
                     draft=ctx["draft"],
                     kg_context=ctx["kg_context"],
                 )
+            elif kg_contexts and rag_contexts and dp.image_path in kg_contexts and dp.image_path in rag_contexts:
+                prompt = PromptTemplates.format_rag_kg_combined(
+                    organ=dp.organ,
+                    classification=dp.classification,
+                    kg_context=kg_contexts[dp.image_path],
+                    retrieved_descriptions=rag_contexts[dp.image_path],
+                )
             elif kg_contexts and dp.image_path in kg_contexts:
                 prompt = PromptTemplates.format_knowledge_graph(
                     organ=dp.organ,

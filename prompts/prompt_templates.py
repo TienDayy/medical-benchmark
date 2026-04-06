@@ -53,6 +53,45 @@ class PromptTemplates:
     )
 
     # ------------------------------------------------------------------ #
+    #  Combined: RAG + KG
+    # ------------------------------------------------------------------ #
+    RAG_KG_COMBINED = (
+        "This is an endoscopic image of the {organ} region "
+        "(classification: {classification}). "
+        "Below is relevant clinical knowledge from a medical knowledge graph:\n\n"
+        "{kg_context}\n\n"
+        "Below are descriptions from similar endoscopic images for reference:\n\n"
+        "{retrieved_descriptions}\n\n"
+        "Based on the image, the clinical knowledge, and the references above, "
+        "describe the clinical findings concisely in plain text. "
+        "List each finding on a separate line. "
+        "Do NOT use bullet points, headers, bold text, or markdown formatting. "
+        "Do NOT explain or elaborate. Only state the observable findings. "
+        "If the image appears normal, simply write \"normal\"."
+    )
+
+    # ------------------------------------------------------------------ #
+    #  Combined: RAG + KG Pattern B (draft-then-refine with RAG)
+    # ------------------------------------------------------------------ #
+    RAG_KG_REFINE = (
+        "This is an endoscopic image of the {organ} region "
+        "(classification: {classification}). "
+        "Your initial description of this image was:\n"
+        "\"{draft}\"\n\n"
+        "Related clinical knowledge from the knowledge graph:\n"
+        "{kg_context}\n\n"
+        "Descriptions from similar endoscopic images:\n"
+        "{retrieved_descriptions}\n\n"
+        "Review your initial description against the knowledge and references above. "
+        "Add any findings you may have missed that are visible in the image. "
+        "Remove any findings that are not observable. "
+        "Output the final description concisely in plain text. "
+        "List each finding on a separate line. "
+        "Do NOT use bullet points, headers, bold text, or markdown formatting. "
+        "If the image appears normal, simply write \"normal\"."
+    )
+
+    # ------------------------------------------------------------------ #
     #  Baseline 4 - Knowledge Graph (Pattern A: label lookup)
     # ------------------------------------------------------------------ #
     KNOWLEDGE_GRAPH = (
@@ -86,6 +125,25 @@ class PromptTemplates:
         "Do NOT use bullet points, headers, bold text, or markdown formatting. "
         "If the image appears normal, simply write \"normal\"."
     )
+
+    @classmethod
+    def format_rag_kg_refine(cls, organ: str, classification: str, draft: str, kg_context: str, retrieved_descriptions: str) -> str:
+        return cls.RAG_KG_REFINE.format(
+            organ=organ,
+            classification=classification,
+            draft=draft,
+            kg_context=kg_context,
+            retrieved_descriptions=retrieved_descriptions,
+        )
+
+    @classmethod
+    def format_rag_kg_combined(cls, organ: str, classification: str, kg_context: str, retrieved_descriptions: str) -> str:
+        return cls.RAG_KG_COMBINED.format(
+            organ=organ,
+            classification=classification,
+            kg_context=kg_context,
+            retrieved_descriptions=retrieved_descriptions,
+        )
 
     @classmethod
     def format_direct_inference(cls, organ: str, classification: str) -> str:

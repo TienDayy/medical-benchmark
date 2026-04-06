@@ -113,7 +113,16 @@ class MedGemmaTrainer(BaseModelTrainer):
         """
         records = []
         for dp in data_points:
-            if kg_b_contexts and dp.image_path in kg_b_contexts:
+            if kg_b_contexts and rag_contexts and dp.image_path in kg_b_contexts and dp.image_path in rag_contexts:
+                ctx = kg_b_contexts[dp.image_path]
+                prompt = PromptTemplates.format_rag_kg_refine(
+                    organ=dp.organ,
+                    classification=dp.classification,
+                    draft=ctx["draft"],
+                    kg_context=ctx["kg_context"],
+                    retrieved_descriptions=rag_contexts[dp.image_path],
+                )
+            elif kg_b_contexts and dp.image_path in kg_b_contexts:
                 ctx = kg_b_contexts[dp.image_path]
                 prompt = PromptTemplates.format_knowledge_graph_refine(
                     organ=dp.organ,

@@ -529,8 +529,8 @@ Evaluation on the test set (397 samples) using MedGemma-4b-it. Metrics: BLEU-1, 
 | 7 | KG Pattern A + LoRA (KG-trained) | 0.358 | 0.402 | 0.346 | 0.888 |
 | 8 | KG Pattern B + LoRA (KG-B-trained) | 0.353 | 0.410 | 0.334 | 0.890 |
 | 9 | RAG + KG Pattern A (base) | 0.314 | 0.427 | 0.355 | 0.891 |
-| 10 | RAG + KG Pattern A + LoRA (combined-trained) | TBD | TBD | TBD | TBD |
-| 11 | RAG + KG Pattern B (base) | TBD | TBD | TBD | TBD |
+| 10 | RAG + KG Pattern A + LoRA (combined-trained) | 0.414 | 0.440 | 0.293 | 0.901 |
+| 11 | RAG + KG Pattern B (base) | 0.269 | 0.296 | 0.191 | 0.872 |
 | 12 | RAG + KG Pattern B + LoRA (combined-trained) | TBD | TBD | TBD | TBD |
 
 **Key findings:**

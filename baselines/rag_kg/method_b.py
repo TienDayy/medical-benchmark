@@ -74,5 +74,30 @@ class RAGKGPatternBInference(BaseMethod):
         return self.model(image, refine_prompt, system_prompt=self.SYSTEM_PROMPT)
 
     def batch_inference(self, data_points: list[DataPoint]) -> list[str]:
-        # Sequential — each sample needs its own draft first
-        return [self.inference(dp) for dp in data_points]
+        # Pass 1: Batch draft generation
+        images = [dp.load_image() for dp in data_points]
+        draft_prompts = [
+            PromptTemplates.format_direct_inference(
+                organ=dp.organ, classification=dp.classification,
+            )
+            for dp in data_points
+        ]
+        drafts = self.model.batch_call(images, draft_prompts, system_prompt=self.SYSTEM_PROMPT)
+
+        # Per-sample: extract entities, query KG, retrieve RAG
+        refine_prompts = []
+        for dp, image, draft in zip(data_points, images, drafts):
+            entities = self.kg_retriever.extract_entities_from_text(draft)
+            kg_triples = self.kg_retriever.retrieve_by_entities(
+                entities, organ=dp.organ, top_k=self.kg_top_k
+            )
+            kg_context = KGRetriever.format_triples_for_prompt(kg_triples)
+            retrieved = self.img_retriever.retrieve(image, top_k=self.top_k)
+            rag_desc = self._format_retrieved(retrieved)
+            refine_prompts.append(PromptTemplates.format_rag_kg_refine(
+                organ=dp.organ, classification=dp.classification,
+                draft=draft, kg_context=kg_context, retrieved_descriptions=rag_desc,
+            ))
+
+        # Pass 2: Batch refine
+        return self.model.batch_call(images, refine_prompts, system_prompt=self.SYSTEM_PROMPT)

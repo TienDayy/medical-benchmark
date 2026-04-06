@@ -531,7 +531,7 @@ Evaluation on the test set (397 samples) using MedGemma-4b-it. Metrics: BLEU-1, 
 | 9 | RAG + KG Pattern A (base) | 0.314 | 0.427 | 0.355 | 0.891 |
 | 10 | RAG + KG Pattern A + LoRA (combined-trained) | 0.414 | 0.440 | 0.293 | 0.901 |
 | 11 | RAG + KG Pattern B (base) | 0.269 | 0.296 | 0.191 | 0.872 |
-| 12 | RAG + KG Pattern B + LoRA (combined-trained) | TBD | TBD | TBD | TBD |
+| 12 | RAG + KG Pattern B + LoRA (combined-trained) | 0.429 | 0.478 | 0.394 | 0.903 |
 
 **Key findings:**
 - Fine-tuning with the **same prompt format** used at inference is critical. LoRA models trained without RAG/KG context perform poorly when given that context at inference (prompt mismatch).

@@ -104,8 +104,38 @@ class KGInference(BaseMethod):
         if self.kg_mode == "pattern_a":
             return self._batch_pattern_a(data_points)
         else:
-            # Pattern B is sequential (draft depends on each image)
-            return [self._inference_pattern_b(dp) for dp in data_points]
+            return self._batch_pattern_b(data_points)
+
+    def _batch_pattern_b(self, data_points: list[DataPoint]) -> list[str]:
+        """Batch inference for Pattern B: batch Pass 1, then batch Pass 2."""
+        images = [dp.load_image() for dp in data_points]
+        draft_prompts = [
+            PromptTemplates.format_direct_inference(
+                organ=dp.organ, classification=dp.classification,
+            )
+            for dp in data_points
+        ]
+        drafts = self.model.batch_call(images, draft_prompts, system_prompt=self.SYSTEM_PROMPT)
+
+        refine_prompts = []
+        for dp, draft in zip(data_points, drafts):
+            entities = self.retriever.extract_entities_from_text(draft)
+            if not entities:
+                refine_prompts.append(draft_prompts[data_points.index(dp)])
+                continue
+            triples = self.retriever.retrieve_by_entities(
+                entities, organ=dp.organ, top_k=self.top_k
+            )
+            if not triples:
+                refine_prompts.append(draft_prompts[data_points.index(dp)])
+                continue
+            kg_context = KGRetriever.format_triples_for_prompt(triples)
+            refine_prompts.append(PromptTemplates.format_knowledge_graph_refine(
+                organ=dp.organ, classification=dp.classification,
+                draft=draft, kg_context=kg_context,
+            ))
+
+        return self.model.batch_call(images, refine_prompts, system_prompt=self.SYSTEM_PROMPT)
 
     def _batch_pattern_a(self, data_points: list[DataPoint]) -> list[str]:
         """Batch inference for Pattern A."""

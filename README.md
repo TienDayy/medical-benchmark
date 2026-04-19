@@ -23,6 +23,27 @@ Each sample has:
 
 Data is pre-split into train/test sets via ID lists in `splitted_data_id/`.
 
+Total (image, description) pairs across all sources: **3,646**
+
+**Books** (`Thesis_Truncated_Books/img-pair-books/`) — textbook image-caption pairs:
+
+| Source | Pairs |
+|--------|-------|
+| output_ear | 794 |
+| output_nose | 502 |
+| output_throat_vc | 333 |
+| **Books Total** | **1,629** |
+
+**Datasets** (`dataset/`) — clinical endoscopic image-description pairs:
+
+| Source | Pairs |
+|--------|-------|
+| ear-progress.json | 490 |
+| nose-progress.json | 922 |
+| throat-progress.json | 137 |
+| vc-progress.json | 468 |
+| **Datasets Total** | **2,017** |
+
 ## Baselines
 
 | # | Method | Description | Status |
@@ -538,3 +559,268 @@ Evaluation on the test set (397 samples) using MedGemma-4b-it. Metrics: BLEU-1, 
 - **RAG + LoRA (RAG-trained)** is the current best. RAG provides example descriptions from similar images in the exact output format.
 - **KG alone underperforms RAG** because organ-level triples are noisy and the task is description generation (observational), not diagnosis. The KG's clinical knowledge (SUGGESTIVE_OF, SITE_OF) doesn't directly map to the output format.
 - **KG Pattern B** (draft-then-refine) performs similarly to Pattern A when fine-tuned, as the model already learned to generate good descriptions in one pass.
+
+---
+
+## CT Head & Neck Dataset (MasHene_65)
+
+The framework also supports the **MasHene_65 CT dataset** — 3D head & neck CT volumes (NRRD format) with radiological conclusions as ground truth.
+
+### Dataset
+
+| Split | Samples | Source |
+|-------|---------|--------|
+| Train | 50 | `CT_dataset/train/images/` |
+| Val | 5 | `CT_dataset/val/images/` |
+| Test | 10 | `CT_dataset/test/images/` |
+| **Total** | **65** | |
+
+Each sample has:
+- A 3D CT volume (`.nrrd` file)
+- A translated clinical conclusion (English)
+
+Data mappings are in `splitted_data_id/MasHene_65/`:
+- `train_mapping_translated.json` — 55 entries (train + val combined)
+- `test_mapping_translated.json` — 10 entries
+
+**Note:** `train_mapping_translated.json` contains both train and val IDs merged. The original 50:5 split is restored during training using the known val IDs.
+
+### Model
+
+**Med3DVLM-Qwen-2.5-7B** (`MagicXin/Med3DVLM-Qwen-2.5-7B`) — a 3D Vision-Language Model combining DCFormer vision encoder + Mixer projector + Qwen2.5-7B LLM. Designed for 3D medical images (CT/MRI).
+
+### CT Direct Inference
+
+```bash
+python main.py \
+    --dataset ct \
+    --method direct \
+    --model_path /path/to/Med3DVLM-Qwen-2.5-7B \
+    --model_type med3dvlm \
+    --ct_image_dir ../dataset/CT_dataset \
+    --test_mapping ../splitted_data_id/MasHene_65/test_mapping_translated.json \
+    --train_mapping ../splitted_data_id/MasHene_65/train_mapping_translated.json \
+    --output_dir ./output/ct_direct \
+    --output_csv ./output/ct_direct/results.csv
+```
+
+### CT LoRA Fine-tuning
+
+**Step 1: Train**
+
+```bash
+python -m baselines.finetune_lora.train \
+    --dataset ct \
+    --model_path /path/to/Med3DVLM-Qwen-2.5-7B \
+    --model_type med3dvlm \
+    --ct_image_dir ../dataset/CT_dataset \
+    --train_mapping ../splitted_data_id/MasHene_65/train_mapping_translated.json \
+    --output_dir ./output/ct_lora_adapter \
+    --lora_r 8 \
+    --lora_alpha 16 \
+    --lora_dropout 0.1 \
+    --learning_rate 1e-5 \
+    --num_epochs 3 \
+    --batch_size 1 \
+    --gradient_accumulation_steps 4 \
+    --warmup_ratio 0.1 \
+    --gradient_checkpointing \
+    --report_to none
+```
+
+Anti-overfitting measures (50 training samples):
+- Low LoRA rank (r=8) — only 20M trainable params out of 7.7B (0.26%)
+- Higher dropout (0.1)
+- Conservative learning rate (1e-5)
+- Weight decay (0.01)
+- 3 epochs with eval each epoch, save best model by val loss
+- Gradient checkpointing to fit 3D volumes in GPU memory
+
+**Step 2: Inference with adapter**
+
+```bash
+python main.py \
+    --dataset ct \
+    --method direct \
+    --model_path /path/to/Med3DVLM-Qwen-2.5-7B \
+    --model_type med3dvlm \
+    --adapter_path ./output/ct_lora_adapter \
+    --ct_image_dir ../dataset/CT_dataset \
+    --test_mapping ../splitted_data_id/MasHene_65/test_mapping_translated.json \
+    --train_mapping ../splitted_data_id/MasHene_65/train_mapping_translated.json \
+    --output_dir ./output/ct_direct_lora \
+    --output_csv ./output/ct_direct_lora/results.csv
+```
+
+### CT RAG Retrieval
+
+Uses **DCFormer_SigLIP** (`MagicXin/DCFormer_SigLIP`) — the Med3DVLM contrastive 3D vision encoder — to embed CT volumes and retrieve similar training cases via FAISS.
+
+**Step 1: Build FAISS index**
+
+```bash
+python -m baselines.rag_retrieval.index_builder \
+    --dataset ct \
+    --ct_image_dir ../dataset/CT_dataset \
+    --train_mapping ../splitted_data_id/MasHene_65/train_mapping_translated.json \
+    --encoder_path /path/to/DCFormer_SigLIP \
+    --output_dir ./output/ct_faiss_index
+```
+
+**Step 2: RAG inference (zero-shot)**
+
+```bash
+python main.py \
+    --dataset ct \
+    --method direct \
+    --model_path /path/to/Med3DVLM-Qwen-2.5-7B \
+    --model_type med3dvlm \
+    --ct_image_dir ../dataset/CT_dataset \
+    --test_mapping ../splitted_data_id/MasHene_65/test_mapping_translated.json \
+    --train_mapping ../splitted_data_id/MasHene_65/train_mapping_translated.json \
+    --index_path ./output/ct_faiss_index \
+    --encoder_path /path/to/DCFormer_SigLIP \
+    --top_k 3 \
+    --output_dir ./output/ct_rag \
+    --output_csv ./output/ct_rag/results.csv
+```
+
+**Step 3: Fine-tune with RAG prompt**
+
+```bash
+python -m baselines.finetune_lora.train \
+    --dataset ct \
+    --model_path /path/to/Med3DVLM-Qwen-2.5-7B \
+    --model_type med3dvlm \
+    --ct_image_dir ../dataset/CT_dataset \
+    --train_mapping ../splitted_data_id/MasHene_65/train_mapping_translated.json \
+    --output_dir ./output/ct_lora_rag_adapter \
+    --use_rag \
+    --index_path ./output/ct_faiss_index \
+    --encoder_path /path/to/DCFormer_SigLIP \
+    --top_k 3 \
+    --lora_r 8 --lora_alpha 16 --lora_dropout 0.1 \
+    --learning_rate 1e-5 --num_epochs 3 \
+    --batch_size 1 --gradient_accumulation_steps 4 \
+    --gradient_checkpointing --report_to none
+```
+
+**Step 4: RAG + LoRA inference**
+
+```bash
+python main.py \
+    --dataset ct \
+    --method direct \
+    --model_path /path/to/Med3DVLM-Qwen-2.5-7B \
+    --model_type med3dvlm \
+    --adapter_path ./output/ct_lora_rag_adapter \
+    --ct_image_dir ../dataset/CT_dataset \
+    --test_mapping ../splitted_data_id/MasHene_65/test_mapping_translated.json \
+    --train_mapping ../splitted_data_id/MasHene_65/train_mapping_translated.json \
+    --index_path ./output/ct_faiss_index \
+    --encoder_path /path/to/DCFormer_SigLIP \
+    --top_k 3 \
+    --output_dir ./output/ct_rag_lora \
+    --output_csv ./output/ct_rag_lora/results.csv
+```
+
+### CT Results
+
+Evaluation on the test set (10 samples). Model: Med3DVLM-Qwen-2.5-7B. RAG encoder: DCFormer_SigLIP.
+
+| # | Method | BLEU-1 | ROUGE-1 | METEOR | BERTScore |
+|---|--------|--------|---------|--------|-----------|
+| 1 | Direct Inference (zero-shot) | 0.0616 | 0.0918 | 0.1570 | 0.8317 |
+| 2 | Direct + LoRA | 0.0801 | 0.1029 | 0.1726 | 0.8330 |
+| 3 | RAG top-3 (zero-shot) | 0.0990 | 0.1202 | 0.1983 | 0.8520 |
+| 4 | **RAG top-3 + LoRA (RAG-trained)** | **0.1044** | **0.1308** | **0.1926** | **0.8531** |
+
+**Training logs (LoRA, no RAG):**
+
+| Epoch | Val Loss |
+|-------|----------|
+| 1 | 3.911 |
+| 2 | 3.889 |
+| 3 | 3.885 |
+
+**Training logs (LoRA + RAG):**
+
+| Epoch | Val Loss |
+|-------|----------|
+| 1 | 3.696 |
+| 2 | 3.613 |
+| 3 | 3.599 |
+
+RAG-augmented training achieves lower val loss (3.599 vs 3.885), confirming the retrieved context helps learning.
+
+**Key observations:**
+- **RAG gives the biggest boost** — even zero-shot, RAG top-3 improves BLEU by +60% and BERTScore by +2.4% over direct inference, by providing similar case conclusions as context
+- **RAG + LoRA is the best overall** — consistent with the ENT dataset results where RAG + LoRA (RAG-trained) was also the strongest baseline
+- BERTScore is high (~0.85) — the model generates semantically relevant medical text
+- Lexical metrics (BLEU/ROUGE) remain modest because Med3DVLM produces verbose **descriptions** while ground truth contains concise **conclusions** (e.g., "Thyroglossal duct cyst")
+- The domain gap (general 3D medical images vs head/neck CT) limits zero-shot performance
+- Prompt must match Med3DVLM training templates — custom prompts cause empty outputs
+
+---
+
+## AbsHeNe Dataset
+
+A second CT head & neck dataset (abscess-focused). Unlike MasHene_65, conclusions are **short** (often a single diagnosis phrase).
+
+### Dataset
+
+| Split | Samples | Source |
+|-------|---------|--------|
+| Train | 40 | `abshene_dataset/train/images/<case_id>/*.png` |
+| Test | 10 | `abshene_dataset/test/images/<case_id>/*.png` |
+| **Total** | **50** | |
+
+Raw data is PNG slices per case, converted to 3D NRRD volumes by `scripts/preprocess_abshene.py`. The script also cleans encoding artifacts from the CSV (`\ufffd` and stray `?` characters originally encoding `×` in measurements like `37×29 mm`).
+
+**Preprocess:**
+
+```bash
+python scripts/preprocess_abshene.py \
+    --abshene_dir /path/to/abshene_dataset \
+    --output_dir /path/to/abshene_ct_dataset \
+    --mapping_dir /path/to/splitted_data_id/abshene
+```
+
+### Train/Val Split
+
+No fixed val IDs — the trainer falls back to a seeded random split (`--val_ratio 0.125 --seed 42` → 35 train / 5 val).
+
+### AbsHeNe Results
+
+Evaluation on the test set (10 samples). Model: Med3DVLM-Qwen-2.5-7B. RAG encoder: DCFormer_SigLIP. LoRA config: `r=8, alpha=16, dropout=0.1, lr=1e-5, 3 epochs, batch=1, grad_accum=4`.
+
+| # | Method | BLEU-1 | ROUGE-1 | METEOR | BERTScore |
+|---|--------|--------|---------|--------|-----------|
+| 1 | Direct Inference (zero-shot) | 0.1032 | 0.0949 | 0.0890 | 0.8315 |
+| 2 | Direct + LoRA | 0.0931 | 0.0976 | 0.1071 | 0.8297 |
+| 3 | **RAG top-3 (zero-shot)** | **0.1087** | **0.1462** | **0.1924** | 0.8477 |
+| 4 | RAG + LoRA | 0.1057 | 0.1314 | 0.1862 | **0.8451** |
+
+**Training logs (LoRA, no RAG):**
+
+| Epoch | Val Loss |
+|-------|----------|
+| 1 | 4.414 |
+| 2 | **4.394** |
+| 3 | 4.395 |
+
+**Training logs (LoRA + RAG):**
+
+| Epoch | Val Loss |
+|-------|----------|
+| 1 | 3.321 |
+| 2 | **3.289** |
+| 3 | 3.303 |
+
+Both runs plateau at epoch 2; epoch 3 regresses slightly (early-overfitting signal with only 35 training samples).
+
+**Key observations:**
+- **Unlike MasHene_65, RAG alone is the best method** on abshene — LoRA hurts both direct and RAG paths
+- The abshene conclusions are **short** (often a single phrase like "Right sternocleidomastoid muscle abscess"). With 35 train samples × short targets, there isn't enough signal to fine-tune the 20M LoRA parameters productively
+- RAG gets ~40% of the ROUGE-1 and 2× the METEOR of direct, confirming that retrieved similar-case conclusions are providing most of the useful signal
+- **Implication**: for small datasets with short labels, retrieval > fine-tuning

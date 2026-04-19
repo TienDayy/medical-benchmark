@@ -22,4 +22,5 @@ build/
 faiss_index/
 lora_adapter/
 .envcheck
-
+output/
+Thesis_Truncated_Books/

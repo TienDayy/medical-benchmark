@@ -126,6 +126,27 @@ class PromptTemplates:
         "If the image appears normal, simply write \"normal\"."
     )
 
+    # ------------------------------------------------------------------ #
+    #  CT Head & Neck - Direct Inference (Conclusion)
+    #  Prompt style matches Med3DVLM training (simple question, no system prompt)
+    # ------------------------------------------------------------------ #
+    CT_DIRECT_CONCLUSION = (
+        "What conclusions can you draw from the observations in this image?"
+    )
+
+    CT_RAG_CONCLUSION = (
+        "Below are conclusions from similar CT scans for reference:\n\n"
+        "{retrieved_conclusions}\n\n"
+        "Based on the image and the references above, "
+        "what conclusions can you draw from the observations in this image?"
+    )
+
+    CT_SYSTEM_PROMPT = None
+
+    @classmethod
+    def format_ct_direct_conclusion(cls) -> str:
+        return cls.CT_DIRECT_CONCLUSION
+
     @classmethod
     def format_rag_kg_refine(cls, organ: str, classification: str, draft: str, kg_context: str, retrieved_descriptions: str) -> str:
         return cls.RAG_KG_REFINE.format(

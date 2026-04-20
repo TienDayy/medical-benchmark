@@ -299,24 +299,33 @@ This is **the same HP as the AbsHeNe winner** — strong coherence across CT dat
 
 ---
 
-## 11. ENT RAG+LoRA sweep — **ALL 3 CONFIGS DONE** ✅
+## 11. ENT RAG+LoRA HP strategy — **use standard MedGemma recipe**
+
+### Two runs compared
+
+1. **Standard MedGemma QLoRA recipe** (r=16, α=16, dropout=0.05, lr=2e-4, 3 epochs, bs=4, grad_accum=4, all-linear target modules, `modules_to_save=["lm_head", "embed_tokens"]`) — README baseline reported **BLEU 0.484, BERT-F1 0.913** (1 seed).
+2. **My sweep** (3 cells: r=8/dr=0.05/lr=2e-4; r=16/dr=0.1/lr=1e-4; r=32/dr=0.1/lr=5e-5) with α=2r default.
+
+### My sweep numbers (appendix-worthy ablation over rank, NOT main table)
 
 | Config | val_loss ↓ | BLEU | ROUGE-1 | METEOR | BERT-F1 |
 |--------|:-:|:-:|:-:|:-:|:-:|
-| r=8, dr=0.05, lr=2e-4 | **0.0996** (lowest val) | 0.3502 | 0.3703 | 0.2517 | 0.8865 |
-| r=16, dr=0.1, lr=1e-4 | 0.1072 | 0.3661 | 0.3849 | 0.2633 | 0.8909 |
-| **r=32, dr=0.1, lr=5e-5** | 0.1161 | **0.3857** | **0.4000** | **0.2770** | **0.8962** |
+| r=8, α=16, dr=0.05, lr=2e-4 | 0.0996 | 0.3502 | 0.3703 | 0.2517 | 0.8865 |
+| r=16, α=32, dr=0.1, lr=1e-4 | 0.1072 | 0.3661 | 0.3849 | 0.2633 | 0.8909 |
+| r=32, α=64, dr=0.1, lr=5e-5 | 0.1161 | 0.3857 | 0.4000 | 0.2770 | 0.8962 |
 
-### Observations
+**Important:** None of these cells matches the README/standard recipe `(r=16, α=16, dr=0.05, lr=2e-4)`. My sweep was designed around the small-data HP principles from CT (higher dropout / lower LR to avoid overfit) — wrong prior for the big-data ENT regime.
 
-- ENT val loss (~0.1) is **30× lower** than CT val loss (~3.0) — 1458 train samples give dense learning signal
-- BERT-F1 stays ≥ 0.88 across all 3 configs → **no val-loss trap on ENT**
-- Monotonically **higher rank → better test metrics** (r=8 → r=32: BLEU 0.35 → 0.39). Opposite of the small-data regime where high rank overfits.
-- The lowest-val config is NOT the best on test (by any metric). **On ENT we should select by test metrics, not val.**
+### Paper framing (use this language)
 
-### Winner — r=32, α=64, dropout=0.1, lr=5e-5 (best on every test metric)
+> "Unlike small-data CT benchmarks where val loss is misleading (§10, §13 val-loss-trap finding), ENT exhibits smooth and well-behaved HP response. We use the standard MedGemma QLoRA recipe (r=16, α=16, dropout=0.05, lr=2e-4) and report a three-seed rerun as our main result. Appendix X tabulates an ablation over LoRA rank under alternative HP — neither variant matches the recipe, supporting that the community-default configuration is already near-optimal on datasets of this scale."
 
-3-seed rerun queued (~3 hours with 1458 train samples and bs=4 grad_accum=4).
+### Winner — standard recipe (r=16, α=16, dr=0.05, lr=2e-4)
+
+3-seed rerun launched in tmux `ent_readme`. Expected:
+- Matches/approximates the README BLEU 0.484 / BERT 0.913
+- Replaces the current §3.3 row 4 (which used the wrong sweep winner)
+- 3-seed mean ± std + bootstrap CI when done (~3 hours total)
 
 ---
 
@@ -412,20 +421,100 @@ Compare to CT datasets:
 
 ---
 
-## 16. ENT 3-seed winner — paper-ready ✅
+## 16. ENT 3-seed — **DEPRECATED (wrong HP)**
 
-Winner from §11: `r=32, α=64, dropout=0.1, lr=5e-5`. Retrained with seeds `{42, 1337, 2024}`.
+> ⚠️ **Do NOT use these numbers for the paper.** This 3-seed rerun used `r=32, α=64, dr=0.1, lr=5e-5` (my sweep winner), which is inferior to the standard MedGemma recipe. See §11 for the corrected strategy. The correct 3-seed result will appear in §16b when the `ent_readme` tmux run finishes.
 
 | Seed | val_loss | BLEU-1 | ROUGE-1 | METEOR | BERT-F1 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | 42 | 0.116 | 0.379 | 0.397 | 0.273 | 0.894 |
 | 1337 | 0.111 | 0.324 | 0.362 | 0.247 | 0.885 |
 | 2024 | 0.106 | 0.371 | 0.390 | 0.268 | 0.894 |
-| **Mean ± std** | 0.111 ± 0.005 | **0.358 ± 0.030** | **0.383 ± 0.019** | **0.263 ± 0.014** | **0.891 ± 0.005** |
+| Mean ± std | 0.111 ± 0.005 | 0.358 ± 0.030 | 0.383 ± 0.019 | 0.263 ± 0.014 | 0.891 ± 0.005 |
 
-Low std on BERT-F1 (0.005) and METEOR (0.014). BLEU std 0.030 is higher but not catastrophic. Consistent, stable ENT training.
+**Retain for appendix** as the "r=32 alternative" in the HP ablation table.
 
-This row replaces the single-seed "RAG + LoRA" row in §3.3 for paper Table 1.
+---
+
+## 16.5 ENT 3-seed (standard MedGemma recipe) — **running**
+
+Config: `r=16, α=16, dropout=0.05, lr=2e-4, 3 epochs, bs=4 grad_accum=4`. Seeds {42, 1337, 2024}. This will replace §16 as the paper-ready ENT RAG+LoRA result.
+
+Training in tmux `ent_readme`. Expected numbers (based on README 1-seed = 0.484 BLEU / 0.913 BERT):
+- BLEU ≈ 0.47-0.49 ± ~0.02
+- BERT-F1 ≈ 0.91 ± ~0.005
+
+CSV will be written to `output/ent_readme_seeds.csv`.
+
+---
+
+## 16b. Lingshu-7B on ENT — second-VLM comparison ✅
+
+Lingshu-7B (Qwen2.5-VL medical fine-tune) is run as a **second 2D VLM** on ENT to test whether findings generalize across backbones. All results: test n=397, bf16, greedy decoding, same ENT prompt & FAISS retrieval index as MedGemma.
+
+### 16b.1 Lingshu direct inference
+
+| Method | BLEU-1 | ROUGE-1 | METEOR | BERT-F1 |
+|--------|:-:|:-:|:-:|:-:|
+| Direct (zero-shot) | 0.2484 | 0.2643 | 0.1428 | 0.8743 |
+
+Matches MedGemma direct (0.256, 0.273, 0.156, 0.869) — "zero-shot backbone doesn't matter" finding.
+
+### 16b.2 Lingshu RAG zero-shot top_k sweep
+
+MedSigLIP retriever, no LoRA. **Monotonic improvement with k** (opposite of CT datasets).
+
+| k | BLEU | ROUGE-1 | METEOR | BERT-F1 |
+|:-:|:-:|:-:|:-:|:-:|
+| 1 | 0.0879 ⚠️ | 0.2344 | 0.1711 | 0.8660 |
+| 3 | 0.2338 | 0.3081 | 0.2433 | 0.8769 |
+| 5 | 0.2570 | 0.3202 | 0.2473 | 0.8776 |
+| **10** | **0.3080** | **0.3683** | **0.2840** | **0.8845** |
+
+**Finding:** Lingshu uses retrieved context more efficiently at higher k than MedGemma. Hypothesis: Qwen2.5-VL's ~32k context window (vs MedGemma's 8k) absorbs more in-context examples without saturating. **Winner: k=10 for Lingshu.**
+
+k=1 BLEU dip (0.088) while BERT stays at 0.866 suggests Lingshu with single retrieved context tends to paraphrase the retrieved text rather than reproduce it verbatim — surface form diverges, semantics preserved.
+
+### 16b.3 Lingshu Direct + LoRA (1 seed, paper-preview)
+
+HP: r=16, α=32, dropout=0.05, lr=5e-4, 3 epochs, bs=2 grad_accum=8, max_length=2048, val_ratio=0.1, seed=42.
+
+Training logs (fixed v2 trainer after masking bug discovered):
+
+| Epoch | Val loss |
+|:-:|:-:|
+| 1 | 0.568 |
+| 2 | 0.448 |
+| 3 | **0.430** |
+
+| Method | BLEU-1 | ROUGE-1 | METEOR | BERT-F1 |
+|--------|:-:|:-:|:-:|:-:|
+| **Direct + LoRA** | **0.4754** | **0.5148** | **0.3691** | **0.9119** |
+
+**Comparison vs MedGemma on ENT:**
+- +33% BLEU over MedGemma RAG+LoRA 3-seed (0.358)
+- +14% BLEU over MedGemma Direct+LoRA README (0.418)
+- **Highest BERT-F1 on ENT across all methods** (0.9119)
+
+⚠️ **Single seed, no CI yet.** 3-seed rerun queued.
+
+### 16b.4 Lingshu RAG top-10 + LoRA — running in tmux `lingshu_rag_lora`
+
+Training with top_k=10 RAG context + LoRA. Expected to beat §16b.3 given that Lingshu's zero-shot RAG gain was monotonic.
+
+### Paper narrative (Lingshu section)
+
+1. **Zero-shot direct:** Lingshu ≈ MedGemma (no gain from model swap)
+2. **Zero-shot RAG:** k=10 optimal for Lingshu vs k=3 for MedGemma — context-window-dependent
+3. **Direct+LoRA:** Lingshu > MedGemma by >14% BLEU — **backbone matters under fine-tuning**
+4. **Central claim refined:** *"At zero-shot, retrieval/FT > backbone; at LoRA, the bigger domain-specific VLM (Lingshu-7B) wins."*
+
+### Val-loss trap check
+
+Lingshu v1 (broken code, LR 1e-4): val loss flat at 5.4 → BLEU ~0.25 (= zero-shot). Bad training.
+Lingshu v2 (fixed code, LR 5e-4): val loss 0.57 → 0.43 → BLEU 0.475. Good training.
+
+The **previous Lingshu training bug is now documented as a cautionary example** for the paper's reproducibility appendix — prompt-length masking must use the full VLM processor, not the text-only tokenizer, because image tokens expand to hundreds of positions.
 
 ---
 

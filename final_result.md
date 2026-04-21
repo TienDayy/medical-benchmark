@@ -87,7 +87,7 @@ From README (MedGemma-4b-it, LoRA r=16 α=16 dropout=0.05 lr=2e-4).
 | 1   | Direct (zero-shot)           | 0.256     | 0.273     | 0.156     | 0.869     | ⚠️                             |
 | 2   | Direct + LoRA                | 0.418     | 0.465     | 0.361     | 0.902     | ⚠️                             |
 | 3   | RAG top-3 (zero-shot)        | 0.339     | 0.445     | 0.361     | 0.895     | ⚠️                             |
-| 4   | RAG + LoRA (3-seed, val-selected, r=32) | **0.358 ± 0.030** | **0.383 ± 0.019** | **0.263 ± 0.014** | **0.891 ± 0.005** | ✅ paper-ready (§16) |
+| 4   | **RAG + LoRA (r=16, α=16, dropout=0.05, lr=2e-4)** | **0.4838** | **0.5256** | **0.4023** | **0.9130** | ✅ paper-ready (§16.6) — reproduces README |
 | 5   | Retrieve random              | 0.1803    | 0.2027    | 0.1261    | 0.8543    | Day 2 ⚠️                       |
 | 6   | Retrieve oracle              | 0.9316    | 0.9541    | 0.7805    | 0.9860    | Upper bound (huge — see note)  |
 | **7** | **Retrieve-and-echo (top-1)** | **0.4002** | **0.4404** | **0.3560** | **0.8968** | **Day 3** ⚠️ — strong baseline |

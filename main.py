@@ -62,15 +62,29 @@ def _detect_model_type(model_path: str) -> str:
     if os.path.exists(config_path):
         with open(config_path, "r") as f:
             config = json.load(f)
-        if config.get("model_type") == "vlm_qwen":
+        mtype = config.get("model_type", "")
+        if mtype == "vlm_qwen":
             return "med3dvlm"
-        if config.get("model_type") == "qwen2_5_vl":
+        if mtype == "qwen2_5_vl":
             return "lingshu"
+        if mtype.startswith("gemma4") or mtype.startswith("gemma_4"):
+            return "gemma4"
     lower = model_path.lower()
     if "med3dvlm" in lower:
         return "med3dvlm"
     if "lingshu" in lower:
         return "lingshu"
+    # MedGemma 1.5 — must come before generic medgemma since it needs a
+    # separate inference path (direct model.generate, not pipeline).
+    if "medgemma-1.5" in lower or "medgemma1.5" in lower:
+        return "medgemma15"
+    # MedGemma family (4b-it, etc.) — check BEFORE gemma-4 because
+    # "medgemma-4b-it" contains the substring "gemma-4".
+    if "medgemma" in lower:
+        return "medgemma"
+    # Gemma 4 (E2B/E4B) — multimodal, non-medical base
+    if "gemma-4" in lower or "gemma4" in lower:
+        return "gemma4"
     return "medgemma"
 
 
@@ -93,6 +107,26 @@ def build_model(args, adapter_path: str = None):
     if model_type == "lingshu":
         from models.lingshu import LingshuInference
         return LingshuInference(
+            model_path=args.model_path,
+            adapter_path=adapter_path,
+            device=args.device,
+            max_new_tokens=args.max_new_tokens,
+            batch_size=args.batch_size,
+        )
+
+    if model_type == "gemma4":
+        from models.gemma4 import Gemma4Inference
+        return Gemma4Inference(
+            model_path=args.model_path,
+            adapter_path=adapter_path,
+            device=args.device,
+            max_new_tokens=args.max_new_tokens,
+            batch_size=args.batch_size,
+        )
+
+    if model_type == "medgemma15":
+        from models.medgemma15 import MedGemma15Inference
+        return MedGemma15Inference(
             model_path=args.model_path,
             adapter_path=adapter_path,
             device=args.device,
@@ -377,7 +411,7 @@ def parse_args():
     parser.add_argument("--model_path", type=str, required=True,
                         help="HuggingFace model ID or local path")
     parser.add_argument("--model_type", type=str, default="auto",
-                        choices=["auto", "medgemma", "med3dvlm", "lingshu"],
+                        choices=["auto", "medgemma", "medgemma15", "med3dvlm", "lingshu", "gemma4"],
                         help="Model type. 'auto' detects from config.json or model_path name")
     parser.add_argument("--device", type=str, default="cuda")
     parser.add_argument("--max_new_tokens", type=int, default=512)

@@ -158,7 +158,7 @@ def main():
     # Model selection
     parser.add_argument("--model_path", type=str, default="google/medgemma-4b-it")
     parser.add_argument("--model_type", type=str, default="auto",
-                        choices=["auto", "medgemma", "med3dvlm", "lingshu"],
+                        choices=["auto", "medgemma", "med3dvlm", "lingshu", "gemma4"],
                         help="Trainer type. 'auto' detects from model_path")
 
     # Med3DVLM-specific args
@@ -412,6 +412,12 @@ def main():
             model_type = "med3dvlm"
         if model_type == "auto" and "lingshu" in lower:
             model_type = "lingshu"
+        # MUST check medgemma before gemma-4 because "medgemma-4b-it"
+        # contains the substring "gemma-4".
+        if model_type == "auto" and "medgemma" in lower:
+            model_type = "medgemma"
+        if model_type == "auto" and "gemma-4" in lower:
+            model_type = "gemma4"
         if model_type == "auto":
             model_type = "medgemma"
 
@@ -461,6 +467,26 @@ def main():
             save_strategy=args.save_strategy,
             report_to=args.report_to,
             gradient_checkpointing=args.gradient_checkpointing,
+        )
+    elif model_type == "gemma4":
+        from models.gemma4_trainer import Gemma4Trainer
+
+        trainer = Gemma4Trainer(
+            model_path=args.model_path,
+            lora_r=args.lora_r,
+            lora_alpha=args.lora_alpha,
+            lora_dropout=args.lora_dropout,
+            num_epochs=args.num_epochs,
+            batch_size=args.batch_size,
+            gradient_accumulation_steps=args.gradient_accumulation_steps,
+            learning_rate=args.learning_rate,
+            warmup_ratio=args.warmup_ratio,
+            max_grad_norm=args.max_grad_norm,
+            logging_steps=args.logging_steps,
+            eval_steps=args.eval_steps,
+            save_strategy=args.save_strategy,
+            val_subset_size=args.val_subset_size,
+            report_to=args.report_to,
         )
     else:
         trainer = MedGemmaTrainer(

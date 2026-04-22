@@ -4,3 +4,6 @@ from .medgemma import MedGemmaInference
 from .medgemma_trainer import MedGemmaTrainer
 from .med3dvlm import Med3DVLMInference
 from .med3dvlm_trainer import Med3DVLMTrainer
+from .gemma4 import Gemma4Inference
+from .gemma4_trainer import Gemma4Trainer
+from .medgemma15 import MedGemma15Inference

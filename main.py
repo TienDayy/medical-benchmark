@@ -213,6 +213,22 @@ def build_method(args):
             top_k=args.top_k,
             kg_top_k=args.kg_top_k,
         )
+    elif args.method == "kg_ig":
+        from baselines.knowledge_graph.kg_image_grounded import (
+            KGImageGroundedRetriever, KGImageGroundedInference,
+        )
+        model = build_model(args, adapter_path=args.adapter_path)
+        retriever = KGImageGroundedRetriever(
+            kg_path=args.kg_path,
+            embedding_model=args.embedding_model,
+            device=args.device,
+        )
+        return KGImageGroundedInference(
+            model=model,
+            retriever=retriever,
+            n_anchors=args.kg_ig_n_anchors,
+            top_k=args.kg_top_k if args.kg_top_k else 15,
+        )
     elif args.method == "rag_kg":
         from baselines.rag_kg import RAGKGInference
         model = build_model(args, adapter_path=args.adapter_path)
@@ -386,7 +402,7 @@ def parse_args():
 
     # Method selection
     parser.add_argument("--method", type=str, required=True,
-                        choices=["direct", "lora", "rag", "kg", "rag_kg", "rag_kg_b"],
+                        choices=["direct", "lora", "rag", "kg", "kg_ig", "rag_kg", "rag_kg_b"],
                         help="Baseline method to use")
 
     # ENT data paths
@@ -439,6 +455,8 @@ def parse_args():
                         help="KG retrieval mode: pattern_a (label lookup) or pattern_b (draft-refine)")
     parser.add_argument("--kg_top_k", type=int, default=10,
                         help="Number of KG triples to retrieve (for --method kg or rag_kg)")
+    parser.add_argument("--kg_ig_n_anchors", type=int, default=3,
+                        help="Number of top-similarity anatomy anchors to walk from (for --method kg_ig)")
 
     # Output
     parser.add_argument("--output_dir", type=str, default=None,

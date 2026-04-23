@@ -108,6 +108,23 @@ class PromptTemplates:
     )
 
     # ------------------------------------------------------------------ #
+    #  Baseline 4C - Knowledge Graph (Pattern C: image-grounded)
+    # ------------------------------------------------------------------ #
+    KG_IMAGE_GROUNDED = (
+        "This is an endoscopic image of the {organ} region "
+        "(classification: {classification}).\n\n"
+        "The following anatomical structures are most visually similar to this image, "
+        "along with their associated clinical knowledge from a medical knowledge graph:\n\n"
+        "{subgraph_block}\n\n"
+        "Using the image and the anatomy-specific clinical knowledge above, "
+        "describe the clinical findings concisely in plain text. "
+        "List each finding on a separate line. "
+        "Do NOT list findings for anatomies you do not actually observe in the image. "
+        "Do NOT use bullet points, headers, bold text, or markdown formatting. "
+        "If the image appears normal, simply write \"normal\"."
+    )
+
+    # ------------------------------------------------------------------ #
     #  Baseline 4 - Knowledge Graph (Pattern B: draft-then-refine)
     # ------------------------------------------------------------------ #
     KNOWLEDGE_GRAPH_REFINE = (
@@ -190,6 +207,14 @@ class PromptTemplates:
             organ=organ,
             classification=classification,
             retrieved_descriptions=retrieved_descriptions,
+        )
+
+    @classmethod
+    def format_kg_image_grounded(cls, organ: str, classification: str, subgraph_block: str) -> str:
+        return cls.KG_IMAGE_GROUNDED.format(
+            organ=organ,
+            classification=classification,
+            subgraph_block=subgraph_block,
         )
 
     @classmethod

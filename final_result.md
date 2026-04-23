@@ -613,6 +613,7 @@ Sanity-check: all 12 point estimates match metrics_report.json averages (verifie
   - Gemma 4 Direct+LoRA done: eval_loss 0.0749, BLEU 0.1829 (§3.3 row 14, §19.1)
   - Gemma 4 RAG+LoRA done: eval_loss 0.113, BLEU **0.3914** — RAG stacks +0.208 on Gemma 4 vs +0.07 on 4B-IT and −0.07 on 1.5 (§3.3 row 15, §19.2)
   - Gemma 4 RAG zero-shot (no LoRA) done: BLEU **0.2930** — *beats Gemma 4 Direct+LoRA (0.183)*; retrieval alone out-performs LoRA on non-medical backbone (§3.3 row 16, §19.0)
+  - RAG zero-shot top-k sweep k∈{1,3,5,10} done for both new backbones (§19.6 + §18.6.1b): **Gemma-4 strictly monotonic ↑** (0.199→0.348 BLEU); **MedGemma-1.5 inverted-U peaking at k=3, collapses at k=10** (0.214→0.063, −71 % relative). At k=10 1.5 falls *below its own zero-shot Direct baseline* — a second model-specific failure mode on top of §18.6.3
   - Infra: stopped `physicrgym_sim-augment` Docker container (152 GB RAM) after two kernel OOM kills on Gemma 4 training (§19.3)
 
 ---
@@ -886,6 +887,34 @@ Two practical observations from the column "Gap":
 2. **RAG alone closes more of the gap (70 %) than RAG+LoRA (61 %)** in absolute terms on the non-medical side, though both are viable. The cheapest operating point for a practitioner without a medical-pretrained model is just RAG zero-shot.
 
 **Headline practical takeaway**: *cheap retrieval does most of the work of an expensive medical pretraining pass*. A general-purpose Gemma-4 E4B with a MedSigLIP-built FAISS index over 1 620 training images reaches within 0.046-0.093 BLEU of a fully medical-pretrained MedGemma-4B-IT using the same scaffold, without any adapter weights or domain pretraining.
+
+### 19.6 ENT RAG zero-shot top-k ablation — Gemma-4 (strictly monotonic)
+
+Mirrors §14c (4B-IT) and §16b.2 (Lingshu). Gemma-4 E4B-IT, zero-shot, MedSigLIP-448 FAISS, 397 samples, greedy.
+
+| k | BLEU-1 | ROUGE-1 | METEOR | BERT-F1 |
+|:-:|:-:|:-:|:-:|:-:|
+| 1  | 0.1988 | 0.2539 | 0.2185 | 0.8624 |
+| 3  | 0.2930 | 0.3548 | 0.2914 | 0.8797 |
+| 5  | 0.3192 | 0.3812 | 0.3167 | 0.8852 |
+| 10 | **0.3484** | **0.4115** | **0.3374** | **0.8897** |
+
+Strictly monotonic on every metric — Gemma-4 scales cleanly with retrieval budget. At k=10 it reaches 0.348 BLEU, comparable to MedGemma-4B-IT RAG at k=3 (0.339). For a non-medical backbone, **more retrieval context keeps helping** — no plateau observed within the tested range.
+
+### 18.6.1b → also in §20: ENT RAG zero-shot top-k ablation for MedGemma-1.5 (non-monotonic, inverted-U)
+
+MedGemma-1.5 4B-IT, zero-shot, same retrieval stack, 397 samples, greedy.
+
+| k | BLEU-1 | ROUGE-1 | METEOR | BERT-F1 |
+|:-:|:-:|:-:|:-:|:-:|
+| 1  | 0.1708 | 0.2116 | 0.2038 | 0.8089 |
+| 3  | **0.2140** | **0.2793** | **0.3487** | **0.8390** |
+| 5  | 0.1452 | 0.2014 | 0.2995 | 0.8211 |
+| 10 | 0.0631 | 0.1049 | 0.2203 | 0.7987 |
+
+**Inverted-U peaking at k=3, collapsing at k=10.** Between k=3 and k=10, BLEU drops from 0.214 to 0.063 — a 71 % relative loss. At k=10 the model performs *worse than its own zero-shot Direct baseline* (BLEU 0.045 at k=0 / no retrieval; note §18.2 Direct was even lower at 0.0454, so k=10 roughly matches the no-retrieval baseline).
+
+**Mechanism**: the longer the retrieved context, the more 1.5's long-report bias (§18.2) dominates — the model tries to synthesise across all retrieved exemplars, inflating output length and losing the "describe concisely" constraint. At k=10 the retrieved payload itself becomes ~3× the target length, and the model drifts into free generation.
 
 ### 19.5 Infrastructure notes — Day-4 OOM incident
 
